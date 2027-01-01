@@ -146,7 +146,7 @@
       max-width: 680px;
       margin: 0 auto;
       min-height: 100dvh;
-      padding: calc(env(safe-area-inset-top, 12px) + 66px) 16px calc(var(--safe-bottom) + 108px);
+      padding: calc(env(safe-area-inset-top, 12px) + 66px) 16px calc(var(--safe-bottom) + 96px);
     }
 
     /* Sticky Frosted Glass Top Bar */
@@ -1023,7 +1023,7 @@
     /* Contextual Floating Glass Bottom Dock */
     .bottom-dock-wrap {
       position: fixed;
-      bottom: calc(var(--safe-bottom) + 6px);
+      bottom: 0;
       left: 14px;
       right: 14px;
       z-index: 60;
@@ -1250,6 +1250,28 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    .section-chips{max-width:680px;margin:0 auto 14px;display:flex;gap:8px;overflow:auto;scrollbar-width:none;padding:2px 0 6px}
+    .section-chips.hidden{display:none!important}.section-chip{border:1px solid var(--hairline);border-radius:999px;background:#fff;color:var(--text-secondary);padding:8px 15px;font-size:13px;font-weight:650;white-space:nowrap}
+    .section-chip.active{background:var(--text-primary);color:#fff;border-color:var(--text-primary)}.section-chip.back{color:var(--apple-blue);background:#fff}
+    .bottom-dock-wrap{position:fixed!important;bottom:0!important;padding-bottom:var(--safe-bottom);}.bottom-dock{grid-template-columns:repeat(3,1fr)!important;max-width:520px;}
+    .home-spend-gauge{height:5px;margin:10px 0 6px}.home-spend-gauge .progress-bar-fill{background:var(--apple-blue)}
+    #roleBreakdown,#homeActivityList,.juam-bridge-card{display:none!important}
+    #view-home .surface:has(#roleBreakdown){display:none!important}
+    #homeBudgetVal{font-size:18px!important;line-height:1.3;word-break:keep-all}
+    .task-tools{display:flex;gap:8px;margin:12px 0}.task-search{display:flex;align-items:center;gap:8px;flex:1;background:#fff;border:1px solid var(--hairline);border-radius:14px;padding:0 12px;height:42px;color:var(--text-tertiary)}.task-search input{width:100%;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--text-primary)}
+    .calendar-toggle{width:44px;border:1px solid var(--hairline);background:#fff;border-radius:14px;font-size:20px;color:var(--apple-blue)}.calendar-toggle.active{background:var(--apple-blue);color:#fff}
+    .task-collapse{margin:10px 0}.task-collapse>summary{list-style:none;cursor:pointer;background:#fff;border:1px solid var(--hairline);border-radius:14px;padding:13px 15px;font-size:13px;font-weight:700;color:var(--text-secondary)}.task-collapse>summary::-webkit-details-marker{display:none}.task-collapse[open]>summary{margin-bottom:8px}
+    .more-menu{display:flex;flex-direction:column;gap:10px}.more-entry{display:flex;align-items:center;text-align:left;gap:13px;width:100%;padding:16px;border:1px solid var(--hairline);border-radius:19px;background:#fff;box-shadow:var(--shadow-sm);color:var(--text-primary)}.more-entry>span:nth-child(2){display:grid;gap:4px;flex:1}.more-entry b{font-size:15px}.more-entry small{font-size:12px;color:var(--text-secondary)}.more-icon{width:38px;height:38px;border-radius:13px;background:#F0F6FF;color:var(--apple-blue);display:grid;place-items:center;font-size:20px}.more-footnote{margin:14px 3px;color:var(--text-tertiary);font-size:12px;line-height:1.5}
+    .vendor-group{background:#fff;border:1px solid var(--hairline);border-radius:18px;overflow:hidden;margin-bottom:10px}.vendor-group summary{padding:15px 16px;font-size:14px;font-weight:750;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.vendor-group summary::-webkit-details-marker{display:none}.vendor-group summary:after{content:'＋';color:var(--apple-blue)}.vendor-group[open] summary:after{content:'−'}.vendor-group-content{padding:0 14px 14px}.vendor-service-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.vendor-service-chips span{font-size:11px;color:var(--text-secondary);background:var(--bg);border-radius:999px;padding:6px 9px}.vendor-mini{padding:10px 0;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;gap:10px;font-size:13px}.vendor-mini button{border:0;background:none;color:var(--apple-blue);font-weight:700}.confirmed-vendors{margin-top:14px}.vendor-studio-note{font-size:13px;padding:10px 0;color:var(--text-secondary)}.vendor-list .snap-card{min-width:0;width:auto}
+    .budget-toggle{display:block;margin:2px 0 10px auto;border:0;background:transparent;color:var(--apple-blue);font-size:13px;font-weight:700;padding:8px 4px}
+    .guest-count{font-size:14px;font-weight:750;min-width:38px;text-align:right}.guest-side-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.guest-side-card{background:#fff;border:1px solid var(--hairline);border-radius:15px;padding:12px}.guest-side-card small{display:block;color:var(--text-tertiary);font-size:11px}.guest-side-card b{font-size:18px}
+    .record-category{margin-bottom:10px;border:1px solid var(--hairline);border-radius:17px;background:#fff;overflow:hidden}.record-category>summary{padding:13px 15px;cursor:pointer;font-size:13px;font-weight:700;list-style:none}.record-category>summary::-webkit-details-marker{display:none}.record-category-body{padding:0 10px 10px}.record-card{display:grid;grid-template-columns:1fr;gap:7px;border-top:1px solid var(--hairline);padding:12px 4px}.record-card.has-photo{grid-template-columns:72px 1fr}.record-thumb{width:72px;height:72px;border-radius:12px;object-fit:cover}.record-instagram{font-size:12px;color:var(--apple-blue);font-weight:650}.record-likes{display:flex;gap:6px}.more-detail-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.more-detail-head h2{font-size:20px;margin:0}.more-detail-head .section-chip{margin-left:auto}
+    .more-subview #view-schedule>.segmented,.more-subview #sub-schedule-timeline,.more-subview #sub-schedule-dday,.more-subview #sub-schedule-guests{display:none!important}.more-subview.more-guests #sub-schedule-guests{display:block!important}.more-subview.more-cue #sub-schedule-dday{display:block!important}.more-subview #view-archive>.segmented,.more-subview #sub-archive-style,.more-subview #sub-archive-memo{display:none!important}.more-subview.more-record-style #sub-archive-style,.more-subview.more-record-memo #sub-archive-memo{display:block!important}
+    #sub-archive-shoot{display:none!important}
+    #budgetListContainer .cat-mini-bar{display:none!important}
+    @media(max-width:420px){.topbar-inner{padding:0 10px}.top-right-controls{gap:3px}.proj-btn{padding:6px 9px}.sync-pill{padding:0 8px}.actor-btn{padding:5px 8px}.item-meta{flex-wrap:wrap}}
+
   </style>
 </head>
 <body>
@@ -1264,8 +1286,8 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="project-switcher" role="tablist" aria-label="프로젝트 전환">
-        <button type="button" id="projWeddingBtn" class="proj-btn active" data-action="switch-project" data-proj="wedding">웨딩 27.07</button>
-        <button type="button" id="projJuamBtn" class="proj-btn" data-action="switch-project" data-proj="juam">주암 C1 29.02</button>
+        <button type="button" id="projWeddingBtn" class="proj-btn active" data-action="switch-project" data-proj="wedding">웨딩</button>
+        <button type="button" id="projJuamBtn" class="proj-btn" data-action="switch-project" data-proj="juam">주암 C1</button>
       </div>
       <div class="top-right-controls">
         <button type="button" id="syncBtn" class="sync-pill" data-action="open-sync" aria-label="동기화 및 백업">
@@ -1284,6 +1306,7 @@
 
   <main class="app-shell">
     <div id="syncBanner" class="sync-banner hidden"></div>
+    <div id="sectionChips" class="section-chips hidden" aria-label="화면 바로가기"></div>
     <!-- ===================================================================== -->
     <!-- HUB 1: HOME DASHBOARD (PURE WEDDING METRICS + JUAM C1 BRIDGE WIDGET)  -->
     <!-- ===================================================================== -->
@@ -1312,11 +1335,11 @@
       <div class="metric-grid">
         <div class="metric-card" data-action="go-budget">
           <div class="metric-lbl">
-            <span>웨딩 확정 지출</span>
+            <span>다음 예정 지출</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#86868B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           </div>
           <div id="homeBudgetVal" class="metric-val tabular">0만 원</div>
-          <div id="homeBudgetSub" class="metric-sub tabular">예식·신혼여행 순수 예산</div>
+          <div id="homeBudgetSub" class="metric-sub tabular">예정 결제와 전체 예산</div><div class="progress-bar-wrap home-spend-gauge"><div id="homeSpendGauge" class="progress-bar-fill" style="width:0%"></div></div><div id="homeSpendCaption" class="metric-sub">확정 지출 0%</div>
         </div>
         <div class="metric-card" data-action="go-guests">
           <div class="metric-lbl">
@@ -1386,6 +1409,8 @@
       </div>
 
       <div id="taskCatPills" class="pill-scroll"></div>
+      <div class="task-tools"><label class="task-search"><span>⌕</span><input id="taskSearch" type="search" placeholder="할 일 검색" autocomplete="off" /></label><button type="button" class="calendar-toggle" data-action="toggle-calendar" aria-label="일정 달력 보기">▦</button></div>
+      <div id="taskCalendarView" class="surface hidden"></div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding:0 4px; gap:8px;">
         <label style="font-size:13px; color:var(--text-secondary); display:flex; align-items:center; gap:6px;">
@@ -1490,7 +1515,7 @@
     <section id="view-archive" class="tab-view hidden">
       <div class="segmented">
         <button type="button" id="seg-archive-style" class="seg-btn active" data-action="sub-tab" data-group="archive" data-sub="style">스타일</button>
-        <button type="button" id="seg-archive-shoot" class="seg-btn" data-action="sub-tab" data-group="archive" data-sub="shoot">촬영 디렉팅</button>
+        
         <button type="button" id="seg-archive-memo" class="seg-btn" data-action="sub-tab" data-group="archive" data-sub="memo">결정로그</button>
       </div>
 
@@ -1503,10 +1528,10 @@
         <div id="styleGridContainer" class="mood-grid"></div>
       </div>
 
-      <div id="sub-archive-shoot" class="hidden">
+      <div id="sub-archive-shoot" class="hidden" aria-hidden="true">
         <div class="sec-head">
-          <h2 class="sec-title">스튜디오 & 본식 촬영 디렉팅</h2>
-          <button type="button" class="btn-add" data-action="open-shoot">+ 컷/준비물 추가</button>
+          <h2 class="sec-title">보관 데이터</h2>
+          
         </div>
         <div id="shootListContainer" class="item-list"></div>
       </div>
@@ -1518,6 +1543,18 @@
         </div>
         <div id="memoListContainer" class="item-list"></div>
       </div>
+    </section>
+
+
+    <section id="view-more" class="tab-view hidden">
+      <div class="sec-head"><div><div class="sec-eyebrow">MORE</div><h2 class="sec-title">더보기</h2></div></div>
+      <div class="more-menu">
+        <button class="more-entry" data-action="open-more" data-more="guests"><span class="more-icon">♧</span><span><b>하객 명단</b><small>양가 인원과 참석 여부</small></span><span class="row-chevron">›</span></button>
+        <button class="more-entry" data-action="open-more" data-more="records"><span class="more-icon">♡</span><span><b>기록</b><small>스타일 · 결정 로그</small></span><span class="row-chevron">›</span></button>
+        <button class="more-entry" data-action="open-more" data-more="cue"><span class="more-icon">◷</span><span><b>본식 큐시트</b><small>예식 당일 순서와 담당</small></span><span class="row-chevron">›</span></button>
+        <button class="more-entry" data-action="open-more" data-more="settings"><span class="more-icon">⚙</span><span><b>동기화 · 설정</b><small>작성자, 백업, GitHub 연결</small></span><span class="row-chevron">›</span></button>
+      </div>
+      <p class="more-footnote">웨딩과 주암 C1은 서로 다른 프로젝트·금액 단위로 관리됩니다.</p>
     </section>
 
     <!-- ===================================================================== -->
@@ -1622,28 +1659,10 @@
   <!-- Contextual Floating Glass Bottom Dock -->
   <nav class="bottom-dock-wrap" aria-label="하단 주 메뉴">
     <div id="weddingDock" class="bottom-dock">
-      <button type="button" class="dock-btn active" data-action="switch-hub" data-hub="home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-6v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z"/></svg>
-        <span>홈</span>
-      </button>
-      <button type="button" class="dock-btn" data-action="switch-hub" data-hub="tasks">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.7-5.1"/></svg>
-        <span>할 일</span>
-      </button>
-      <button type="button" class="dock-btn" data-action="switch-hub" data-hub="budget">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M2.5 10h19"/></svg>
-        <span>예산·업체</span>
-      </button>
-      <button type="button" class="dock-btn" data-action="switch-hub" data-hub="schedule">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M16 2.5v4M8 2.5v4M3.5 9.5h17"/></svg>
-        <span>일정·하객</span>
-      </button>
-      <button type="button" class="dock-btn" data-action="switch-hub" data-hub="archive">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
-        <span>아카이브</span>
-      </button>
+      <button type="button" class="dock-btn active" data-action="switch-hub" data-hub="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-6v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z"/></svg><span>홈</span></button>
+      <button type="button" class="dock-btn" data-action="switch-hub" data-hub="prep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.7-5.1"/></svg><span>준비</span></button>
+      <button type="button" class="dock-btn" data-action="switch-hub" data-hub="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>더보기</span></button>
     </div>
-
     <div id="juamDock" class="bottom-dock juam-dock hidden">
       <button type="button" id="dock-juam-funds" class="dock-btn juam-item active" data-action="juam-dock-tab" data-sub="funds">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
@@ -2555,11 +2574,7 @@
                 '<span class="badge ' + (g.rsvp === '참석확정' ? 'badge-ok' : 'badge-warn') + '">' + escapeHtml(g.rsvp) + '</span>' +
               '</div>' +
             '</div>' +
-            '<div class="stepper">' +
-              '<button type="button" class="step-btn" data-action="step-guest" data-id="' + escapeHtml(g.id) + '" data-delta="-1" aria-label="인원 감소">' + ICON.minus + '</button>' +
-              '<span class="tabular" style="font-size:14px; font-weight:700; min-width:28px; text-align:center;">' + Number(g.count) + '명</span>' +
-              '<button type="button" class="step-btn" data-action="step-guest" data-id="' + escapeHtml(g.id) + '" data-delta="1" aria-label="인원 증가">' + ICON.plus + '</button>' +
-            '</div>' +
+            '<div class="guest-count tabular">' + Number(g.count) + '명</div>' +
           '</div>';
         }).join('');
       }
@@ -2794,6 +2809,101 @@
           '</div>';
         }).join('');
       }
+
+      var prepPanel = 'tasks';
+      var morePage = '';
+      var showUnknownBudgets = false;
+      var taskSearchTerm = '';
+      var taskCalendarOn = false;
+      var showLaterTasks = false;
+      var showSlotTasks = false;
+      var originalRenderTasks = renderTasks;
+      renderTasks = function () {
+        originalRenderTasks();
+        var container = document.getElementById('taskListContainer');
+        if (!container) return;
+        var q = taskSearchTerm.trim().toLocaleLowerCase();
+        var all = state.tasks.slice();
+        if (taskSortMode === 'due') all.sort(function(a,b){ if(a.done!==b.done)return a.done?1:-1; return (a.due||'9999').localeCompare(b.due||'9999'); });
+        if (taskRoleFilter !== 'ALL') all = all.filter(function(t){return t.owner===taskRoleFilter;});
+        if (taskCatFilter==='체크시트') all=all.filter(function(t){return !!t.isSlot;}); else if(taskCatFilter!=='전체') all=all.filter(function(t){return t.cat===taskCatFilter;});
+        if(document.getElementById('hideDoneToggle').checked) all=all.filter(function(t){return !t.done;});
+        if(q) all=all.filter(function(t){return [t.title,t.choice,t.cat,t.owner,t.memo,t.due].join(' ').toLocaleLowerCase().includes(q);});
+        var slot=all.filter(function(t){return !!t.isSlot;}); var regular=all.filter(function(t){return !t.isSlot;});
+        function row(t){ var d=formatDdayText(t.due); var overdue=d&&d.indexOf('D+')===0; return '<div class="item-row '+(t.done?'done':'')+'" data-action="open-task" data-id="'+escapeHtml(t.id)+'"><button type="button" class="check-hit" data-action="toggle-task" data-id="'+escapeHtml(t.id)+'"><span class="check-circle '+(t.done?'checked':'')+'">'+(t.done?ICON.check:'')+'</span></button><div class="item-body"><div class="item-title">'+escapeHtml(t.title)+((t.isSlot||t.choice)?' <span style="color:var(--text-tertiary)">·</span> <span style="color:var(--apple-blue)">'+escapeHtml(t.choice||'선택 예정')+'</span>':'')+'</div><div class="item-meta"><span class="badge '+ownerBadgeClass(t.owner)+'">'+escapeHtml(t.owner)+'</span><span class="badge badge-cat">'+escapeHtml(t.cat)+'</span>'+(t.priority==='높음'?'<span class="badge badge-high">우선</span>':'')+(t.due?'<span class="badge '+(overdue?'badge-warn':'badge-cat')+' tabular">'+escapeHtml(t.due)+(d?' · '+d:'')+'</span>':'')+'</div></div><span class="row-chevron">'+ICON.chevron+'</span></div>'; }
+        var shown=showLaterTasks?regular:regular.slice(0,6); var html=shown.map(row).join('');
+        if(regular.length>6) html+='<button class="budget-toggle" data-action="toggle-later-tasks">'+(showLaterTasks?'접기':'이후 '+(regular.length-6)+'개 보기')+'</button>';
+        if(slot.length) html+='<details class="task-collapse" '+(showSlotTasks?'open':'')+'><summary>체크시트 항목 '+slot.length+'개</summary>'+slot.map(row).join('')+'</details>';
+        if(!regular.length&&!slot.length) html='<div class="surface" style="text-align:center;color:var(--text-secondary)">검색 조건에 맞는 항목이 없습니다.</div>';
+        container.innerHTML=html;
+        var count=document.getElementById('taskCountLabel'); if(count)count.textContent=(regular.length+slot.length)+'개 항목';
+        var cal=document.getElementById('taskCalendarView'); if(cal)cal.classList.toggle('hidden',!taskCalendarOn);
+        container.classList.toggle('hidden',taskCalendarOn);
+        var calBtn=document.querySelector('.calendar-toggle'); if(calBtn)calBtn.classList.toggle('active',taskCalendarOn);
+        if(cal&&taskCalendarOn){var evs=state.events.slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'');});cal.innerHTML='<div style="font-weight:750;margin-bottom:10px">일정 한눈에 보기</div>'+(evs.length?evs.map(function(e){return '<div class="item-row" data-action="open-event" data-id="'+escapeHtml(e.id)+'"><div class="item-body"><div class="item-title">'+escapeHtml(e.title)+'</div><div class="item-meta"><span class="badge badge-cat">'+escapeHtml(e.date||'일정 미정')+'</span><span>'+escapeHtml(e.time||'')+'</span></div></div><span class="row-chevron">'+ICON.chevron+'</span></div>';}).join(''):'<div class="metric-sub">등록된 일정이 없습니다.</div>')+'<button class="budget-toggle" data-action="open-event">+ 일정 추가</button>';}
+      };
+
+      var originalRenderHome=renderHome;
+      renderHome=function(){ originalRenderHome();
+        var urgent=state.tasks.filter(function(t){return !t.done;}).sort(function(a,b){return (a.due||'9999').localeCompare(b.due||'9999');}).slice(0,3);
+        document.getElementById('homeUrgentList').innerHTML=urgent.length?urgent.map(function(t){var d=formatDdayText(t.due);return '<div class="item-row" data-action="open-task" data-id="'+escapeHtml(t.id)+'"><button class="check-hit" data-action="toggle-task" data-id="'+escapeHtml(t.id)+'"><span class="check-circle"></span></button><div class="item-body"><div class="item-title">'+escapeHtml(t.title)+'</div><div class="item-meta"><span class="badge '+ownerBadgeClass(t.owner)+'">'+escapeHtml(t.owner)+'</span>'+(t.due?'<span class="badge '+(d&&d.indexOf('D+')===0?'badge-warn':'badge-cat')+'">'+escapeHtml(t.due)+' '+(d||'')+'</span>':'')+'</div></div>'+ICON.chevron+'</div>';}).join(''):'<div class="surface">남은 우선 할 일이 없습니다.</div>';
+        var next=null;state.budgets.forEach(function(b){(b.subItems||[]).forEach(function(si){if(!si.paid&&Number(si.amount||0)>0){var item={title:si.title,amount:si.amount,due:si.due||b.due||''};if(!next||((item.due||'9999')<(next.due||'9999')))next=item;}});});
+        var nextEl=document.getElementById('homeBudgetVal'); if(nextEl)nextEl.textContent=next?(next.title.replace(/\s*\([^)]*\)/g,'').replace(/\s+/g,' ').trim()+' · '+fmtMan(next.amount)):'예정 항목 없음';
+        var p=state.budgets.reduce(function(s,b){return s+(Number(b.plan)||0);},0),a=state.budgets.reduce(function(s,b){return s+getBudgetActual(b);},0),pct=p?Math.min(100,Math.round(a/p*100)):0;
+        document.getElementById('homeSpendGauge').style.width=pct+'%';document.getElementById('homeSpendCaption').textContent='확정 지출 '+pct+'% · '+fmtMan(a)+' / '+fmtMan(p);
+      };
+
+      var originalRenderBudgetAndVendors=renderBudgetAndVendors;
+      renderBudgetAndVendors=function(){originalRenderBudgetAndVendors();
+        var root=document.getElementById('sub-budget-vendors'); var box=document.getElementById('vendorSnapContainer');
+        if(box){var vend=state.vendors||[]; var studio=vend.filter(function(v){return /스튜디오|studio/i.test(v.type||'');}); var fashion=vend.filter(function(v){return !/스튜디오|studio/i.test(v.type||'');});
+          function vendorRows(list){return list.map(function(v){return '<div class="vendor-mini"><span><b>'+escapeHtml(v.name)+'</b><small style="display:block;color:var(--text-tertiary)">'+escapeHtml(v.type)+' · '+escapeHtml(v.status)+'</small></span><button data-action="open-vendor" data-id="'+escapeHtml(v.id)+'">상세</button></div>';}).join('');}
+          box.className='vendor-list'; box.innerHTML=
+            '<details class="vendor-group"><summary>사진·영상</summary><div class="vendor-group-content"><div class="vendor-service-chips"><span>본식 스냅</span><span>아이폰 스냅</span><span>DVD</span></div><div class="vendor-studio-note">스튜디오 · 노스튜디오</div></div></details>'+
+            '<details class="vendor-group"><summary>의상·소품 <span class="badge badge-cat">'+fashion.length+'개 후보</span></summary><div class="vendor-group-content"><div class="vendor-service-chips"><span>예복</span><span>혼주</span><span>웨딩밴드</span><span>부케</span></div>'+vendorRows(fashion)+'</div></details>'+
+            '<details class="vendor-group"><summary>여행</summary><div class="vendor-group-content"><div class="vendor-service-chips"><span>신혼여행</span></div><div class="metric-sub">여행 후보는 필요할 때 업체를 추가해 주세요.</div><button class="filter-pill" data-action="open-vendor">+ 여행 업체 추가</button></div></details>'+
+            '<details class="vendor-group confirmed-vendors"><summary>확정 완료</summary><div class="vendor-group-content">'+['아펠가모','크리드제이','이경민포레 차지수 원장'].map(function(n){var v=vend.find(function(x){return x.name===n||x.name.indexOf(n)>=0;});return '<div class="vendor-mini"><span>'+escapeHtml(n)+'</span>'+(v?'<button data-action="open-vendor" data-id="'+escapeHtml(v.id)+'">상세</button>':'')+'<span class="badge badge-ok">확정</span></div>';}).join('')+'</div></details>';
+        }
+        var budget=document.getElementById('budgetListContainer'); if(budget){Array.prototype.forEach.call(budget.children,function(el,i){var b=state.budgets[i];if(!b||!/(드레스|스냅|영상|웨딩밴드|혼주|여행)/.test(b.cat||''))return;if(!el.querySelector('.budget-vendor-link'))el.insertAdjacentHTML('beforeend','<button type="button" class="budget-toggle budget-vendor-link" data-action="prep-vendors">관련 업체 보기 ›</button>');});var old=document.getElementById('budgetVisibilityToggle');if(!old){old=document.createElement('button');old.id='budgetVisibilityToggle';old.className='budget-toggle';old.setAttribute('data-action','toggle-unknown-budgets');budget.parentNode.insertBefore(old,budget);} old.textContent=showUnknownBudgets?'미정 항목 숨기기':'미정 항목 보기';
+          Array.prototype.forEach.call(budget.children,function(el,i){var b=state.budgets[i];if(!b)return;var actual=getBudgetActual(b),plan=Number(b.plan)||0;el.style.display=showUnknownBudgets||actual!==0?'':'none';});}
+      };
+
+      var originalRenderScheduleAndGuests=renderScheduleAndGuests;
+      renderScheduleAndGuests=function(){originalRenderScheduleAndGuests();
+        var cont=document.getElementById('guestListContainer');if(cont){var prior=cont.previousElementSibling;if(prior&&prior.classList.contains('guest-side-summary'))prior.remove();var totals={'민승':0,'보영':0};state.guests.forEach(function(g){totals[g.side]=(totals[g.side]||0)+Number(g.count||0);});cont.insertAdjacentHTML('beforebegin','<div class="guest-side-summary"><div class="guest-side-card"><small>민승 측</small><b>'+totals['민승']+'명</b></div><div class="guest-side-card"><small>보영 측</small><b>'+totals['보영']+'명</b></div></div>');}
+      };
+      var originalRenderArchive=renderArchive;
+      renderArchive=function(){originalRenderArchive();
+        var grid=document.getElementById('styleGridContainer');if(grid){var grouped={};(state.styles||[]).forEach(function(s){(grouped[s.cat||'기타']=grouped[s.cat||'기타']||[]).push(s);});grid.className='';grid.innerHTML=Object.keys(grouped).sort().map(function(cat){return '<details class="record-category"><summary>'+escapeHtml(cat)+' <span style="color:var(--text-tertiary)">· '+grouped[cat].length+'</span></summary><div class="record-category-body">'+grouped[cat].map(function(s){var has=!!s.img,matched=s.groomLike&&s.brideLike;var ig=(s.note||'').match(/https?:\/\/[^\s]+instagram\.com[^\s]*/i);return '<div class="record-card '+(has?'has-photo':'')+'">'+(has?'<img class="record-thumb" src="'+escapeHtml(s.img)+'" alt="">':'')+'<div><div style="font-weight:700">'+escapeHtml(s.title)+(matched?' <span class="badge badge-ok">MATCH</span>':'')+'</div><div class="metric-sub">'+escapeHtml(s.note||'')+'</div>'+(ig?'<a class="record-instagram" href="'+escapeHtml(ig[0])+'" target="_blank" rel="noopener">Instagram 열기 ↗</a>':'')+'<div class="record-likes"><button class="pay-chip '+(s.groomLike?'paid':'')+'" data-action="style-like" data-id="'+escapeHtml(s.id)+'" data-who="groom">'+(s.groomLike?'♥':'♡')+' 민승</button><button class="pay-chip '+(s.brideLike?'paid':'')+'" data-action="style-like" data-id="'+escapeHtml(s.id)+'" data-who="bride">'+(s.brideLike?'♥':'♡')+' 보영</button></div></div></div>';}).join('')+'</div></details>';}).join('');}
+      };
+
+      function renderSectionChips(){var el=document.getElementById('sectionChips');if(!el)return;var isJuam=currentHub==='juam'; if(isJuam){el.classList.add('hidden');return;} if(currentHub==='tasks'||currentHub==='budget'){el.classList.remove('hidden');el.innerHTML=['tasks','vendors','budget'].map(function(k){var label={tasks:'할 일',vendors:'업체',budget:'예산'}[k];return '<button class="section-chip '+(prepPanel===k?'active':'')+'" data-action="choose-prep" data-panel="'+k+'">'+label+'</button>';}).join('');return;}if(document.body.classList.contains('more-subview')){el.classList.remove('hidden');el.innerHTML='<button class="section-chip back" data-action="more-back">‹ 더보기</button>'+(morePage==='records'||morePage==='record-memo'?'<button class="section-chip '+(morePage==='records'?'active':'')+'" data-action="more-record-tab" data-record="style">스타일</button><button class="section-chip '+(morePage==='record-memo'?'active':'')+'" data-action="more-record-tab" data-record="memo">결정 로그</button>':'');return;}el.classList.add('hidden');el.innerHTML='';}
+      function switchHub(hub){
+        if(hub==='juam'){switchProject('juam');return;}
+        document.body.classList.remove('more-subview','more-guests','more-cue','more-record-style','more-record-memo');
+        if(hub==='prep')hub=prepPanel;
+        if(hub==='more'){currentHub='more';lastWeddingHub='more';document.querySelectorAll('.tab-view').forEach(function(v){v.classList.add('hidden');});document.getElementById('view-more').classList.remove('hidden');document.getElementById('weddingDock').classList.remove('hidden');document.getElementById('juamDock').classList.add('hidden');document.getElementById('projWeddingBtn').classList.add('active');document.getElementById('projJuamBtn').classList.remove('active');document.querySelectorAll('#weddingDock .dock-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-hub')==='more');});renderSectionChips();window.scrollTo({top:0,behavior:'smooth'});return;}
+        if(hub==='schedule'||hub==='archive'){currentHub=hub;lastWeddingHub='more';document.querySelectorAll('.tab-view').forEach(function(v){v.classList.add('hidden');});document.getElementById('view-'+hub).classList.remove('hidden');document.body.classList.add('more-subview',hub==='schedule'?(morePage==='cue'?'more-cue':'more-guests'):(morePage==='record-memo'?'more-record-memo':'more-record-style'));document.getElementById('weddingDock').classList.remove('hidden');document.getElementById('juamDock').classList.add('hidden');document.querySelectorAll('#weddingDock .dock-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-hub')==='more');});renderSectionChips();window.scrollTo({top:0,behavior:'smooth'});return;}
+        currentHub=hub;lastWeddingHub=hub==='home'?'home':'prep';document.getElementById('projWeddingBtn').classList.add('active');document.getElementById('projJuamBtn').classList.remove('active');document.getElementById('weddingDock').classList.remove('hidden');document.getElementById('juamDock').classList.add('hidden');document.querySelectorAll('.tab-view').forEach(function(v){v.classList.add('hidden');});var target=document.getElementById('view-'+hub);if(target)target.classList.remove('hidden');document.querySelectorAll('#weddingDock .dock-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-hub')===(hub==='home'?'home':'prep'));});renderSectionChips();window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(observeScrollReveals);
+      }
+      function choosePrep(panel){prepPanel=panel;if(panel==='tasks')switchHub('tasks');else{switchHub('budget');setSubTab('budget',panel==='vendors'?'vendors':'main');}}
+      function openMore(page){morePage=page;if(page==='settings'){openSyncSheet();return;}if(page==='guests'){setSubTab('schedule','guests');switchHub('schedule');}else if(page==='cue'){setSubTab('schedule','dday');switchHub('schedule');}else if(page==='records'){setSubTab('archive','style');switchHub('archive');}}
+
+      document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('[data-action]'):null;if(!a)return;var act=a.getAttribute('data-action');if(act==='choose-prep'){choosePrep(a.getAttribute('data-panel'));}else if(act==='open-more'){openMore(a.getAttribute('data-more'));}else if(act==='more-back'){switchHub('more');}else if(act==='more-record-tab'){morePage=a.getAttribute('data-record')==='memo'?'record-memo':'records';setSubTab('archive',a.getAttribute('data-record')==='memo'?'memo':'style');switchHub('archive');}else if(act==='open-ceremony-cue'){closeSheet();morePage='cue';setSubTab('schedule','dday');switchHub('schedule');}else if(act==='prep-vendors'){choosePrep('vendors');}else if(act==='toggle-calendar'){taskCalendarOn=!taskCalendarOn;renderTasks();}else if(act==='toggle-later-tasks'){showLaterTasks=!showLaterTasks;renderTasks();}else if(act==='toggle-unknown-budgets'){showUnknownBudgets=!showUnknownBudgets;renderBudgetAndVendors();}},true);
+      document.addEventListener('toggle',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('task-collapse'))showSlotTasks=e.target.open;},true);
+      document.addEventListener('input',function(e){if(e.target&&e.target.id==='taskSearch'){taskSearchTerm=e.target.value;renderTasks();var inp=document.getElementById('taskSearch');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}}});
+      function updateEnvelopeExtras(obj){remoteEnvelopeExtra={};if(obj&&typeof obj==='object')Object.keys(obj).forEach(function(k){if(k!=='updatedAt'&&k!=='actor'&&k!=='payload')remoteEnvelopeExtra[k]=obj[k];});}
+      var remoteEnvelopeExtra={};
+      var originalParseEnvelope=parseEnvelope;
+      parseEnvelope=function(text){var obj=JSON.parse(text);updateEnvelopeExtras(obj);return originalParseEnvelope(text);};
+      var originalPushToGitHub=pushToGitHub;
+      pushToGitHub=function(silent,retry){return originalPushToGitHub(silent,retry);};
+
+      var originalOpenEventSheet=openEventSheet;
+      openEventSheet=function(id){originalOpenEventSheet(id);var body=document.getElementById('sheetBody');if(body&&!body.querySelector('[data-action="open-ceremony-cue"]')){var title=(document.getElementById('e_title')||{}).value||'';var b=document.createElement('button');b.type='button';b.className='filter-pill';b.style.cssText='display:block;width:100%;margin:10px 0;padding:12px;color:var(--apple-blue);font-weight:700';b.setAttribute('data-action','open-ceremony-cue');b.textContent=(title.indexOf('본식')>=0?'예식 정보 · ':'')+'본식 큐시트 보기';var save=body.querySelector('[data-action="save-event"]');if(save)save.parentNode.insertBefore(b,save);else body.appendChild(b);}};
+
+      var originalSwitchProject=switchProject;
+      switchProject=function(proj){originalSwitchProject(proj);renderSectionChips();};
 
       function renderAll() {
         renderHome();
@@ -3283,7 +3393,7 @@
         var tagOpts = ['필수컷', '본식필수', '의상·소품', '준비물', '작가전달'].map(function (t) {
           return '<option ' + (sh.tag === t ? 'selected' : '') + '>' + t + '</option>';
         }).join('');
-        openSheet(id ? '촬영 디렉팅 수정' : '촬영 컷 / 준비물 추가',
+        openSheet(id ? '보관 항목 수정' : '참고 항목 추가',
           '<div class="form-group"><label class="form-label">내용</label>' +
           '<input id="sh_title" class="form-input" value="' + escapeHtml(sh.title) + '" placeholder="예: 들러리 우정컷 / 헬퍼 봉투" /></div>' +
           '<div class="form-group"><label class="form-label">구분</label><select id="sh_tag" class="form-select">' + tagOpts + '</select></div>' +
@@ -3826,7 +3936,7 @@
         }
         var now = Date.now();
         state.updatedAt = now;
-        var envelope = { updatedAt: now, actor: currentActor, payload: state };
+        var envelope = Object.assign({}, remoteEnvelopeExtra || {}, { updatedAt: now, actor: currentActor, payload: state });
         var body = {
           message: 'todo2027 update · ' + currentActor + ' · ' + new Date(now).toISOString(),
           content: b64EncodeUtf8(JSON.stringify(envelope)),
@@ -4351,8 +4461,10 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
       renderAll();
+      renderSectionChips();
       startGitHubSync();
     })();
   </script>
+
 </body>
 </html>
