@@ -1445,8 +1445,8 @@
     <section id="view-home" class="tab-view">
       <div class="hero-card">
         <div class="hero-eyebrow">
-          <span>민승 · 보영 &nbsp;|&nbsp; 2027. 07. 31 (토) 12:30</span>
-          <span id="totalProgressLabel" class="tabular" style="color:var(--apple-blue);">웨딩 준비율 0%</span>
+          <span>2027. 07. 31 (토) 12:30</span>
+          <span id="totalProgressLabel" class="tabular" style="color:var(--apple-blue);">0%</span>
         </div>
         <div class="dday-row">
           <div id="ddayBadge" class="dday-badge tabular">D-000</div>
@@ -1482,14 +1482,14 @@
 
       <!-- Urgent Wedding Tasks -->
       <div class="sec-head">
-        <h2 class="sec-title">다가오는 웨딩 우선 할 일</h2>
+        <h2 class="sec-title">할 일</h2>
         <button type="button" class="filter-pill" data-action="switch-hub" data-hub="tasks">전체 보기</button>
       </div>
       <div id="homeUrgentList" class="item-list" style="margin-bottom:18px;"></div>
 
       <!-- Recent Sync Activity -->
       <div class="sec-head">
-        <h2 class="sec-title">최근 변경 기록</h2>
+        <h2 class="sec-title">최근 변경</h2>
       </div>
       <div id="homeActivityList" class="surface" style="padding:14px 18px;"></div>
 
@@ -1501,7 +1501,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#86868B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           </div>
           <div id="homeBudgetVal" class="metric-val tabular">0만 원</div>
-          <div id="homeBudgetSub" class="metric-sub tabular">예정 결제와 전체 예산</div><div class="progress-bar-wrap home-spend-gauge"><div id="homeSpendGauge" class="progress-bar-fill" style="width:0%"></div></div><div id="homeSpendCaption" class="metric-sub">확정 지출 0%</div>
+          <div id="homeBudgetSub" class="metric-sub tabular"></div><div class="progress-bar-wrap home-spend-gauge"><div id="homeSpendGauge" class="progress-bar-fill" style="width:0%"></div></div><div id="homeSpendCaption" class="metric-sub">확정 지출 0%</div>
         </div>
         <div class="metric-card" data-action="go-guests">
           <div class="metric-lbl">
@@ -1521,15 +1521,15 @@
     <section id="view-tasks" class="tab-view hidden">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">웨딩 준비 체크리스트</h2>
+          <h2 class="sec-title">할 일</h2>
         </div>
         <button type="button" class="btn-add" data-action="open-task" aria-label="항목 추가" title="항목 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
 
       <div class="segmented" id="taskRoleSeg">
         <button type="button" class="seg-btn active" data-action="task-role" data-role="ALL">전체</button>
-        <button type="button" class="seg-btn" data-action="task-role" data-role="민승">민승 담당</button>
-        <button type="button" class="seg-btn" data-action="task-role" data-role="보영">보영 담당</button>
+        <button type="button" class="seg-btn" data-action="task-role" data-role="민승">민승</button>
+        <button type="button" class="seg-btn" data-action="task-role" data-role="보영">보영</button>
         <button type="button" class="seg-btn" data-action="task-role" data-role="공동">공동</button>
       </div>
 
@@ -1578,7 +1578,7 @@
 
       <div id="sub-budget-vendors" class="hidden">
         <div class="sec-head">
-          <h2 class="sec-title">업체 견적 비교 카드</h2>
+          <h2 class="sec-title">업체</h2>
           <button type="button" class="btn-add" data-action="open-vendor" aria-label="업체 등록" title="업체 등록"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <div id="vendorSnapContainer" class="snap-carousel"></div>
@@ -2372,7 +2372,7 @@
         var doneTasks = state.tasks.filter(function (t) { return t.done; }).length;
         var pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
 
-        document.getElementById('totalProgressLabel').textContent = '웨딩 준비율 ' + pct + '% (' + doneTasks + '/' + totalTasks + ')';
+        document.getElementById('totalProgressLabel').textContent = '' + pct + '% (' + doneTasks + '/' + totalTasks + ')';
         document.getElementById('heroProgressBar').style.width = pct + '%';
 
         var planSum = roundMoney(state.budgets.reduce(function (s, b) { return s + (Number(b.plan) || 0); }, 0));
