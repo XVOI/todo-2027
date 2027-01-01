@@ -1391,6 +1391,18 @@
     }
     .dday-badge::before { display: none !important; content: none !important; }
     .venue-chip { display: none !important; }
+      .btn-add {
+      width: 34px !important;
+      height: 34px !important;
+      min-width: 34px !important;
+      padding: 0 !important;
+      border-radius: 999px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+    }
+    .btn-add svg { width: 16px; height: 16px; display: block; }
   </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap">
 </head>
@@ -1511,7 +1523,7 @@
         <div>
           <h2 class="sec-title">웨딩 준비 체크리스트</h2>
         </div>
-        <button type="button" class="btn-add" data-action="open-task">+ 항목 추가</button>
+        <button type="button" class="btn-add" data-action="open-task" aria-label="항목 추가" title="항목 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
 
       <div class="segmented" id="taskRoleSeg">
@@ -1567,7 +1579,7 @@
       <div id="sub-budget-vendors" class="hidden">
         <div class="sec-head">
           <h2 class="sec-title">업체 견적 비교 카드</h2>
-          <button type="button" class="btn-add" data-action="open-vendor">+ 업체 등록</button>
+          <button type="button" class="btn-add" data-action="open-vendor" aria-label="업체 등록" title="업체 등록"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <div id="vendorSnapContainer" class="snap-carousel"></div>
       </div>
@@ -1586,7 +1598,7 @@
       <div id="sub-schedule-timeline">
         <div class="sec-head">
           <h2 class="sec-title">웨딩 캘린더 타임라인</h2>
-          <button type="button" class="btn-add" data-action="open-event">+ 일정 추가</button>
+          <button type="button" class="btn-add" data-action="open-event" aria-label="일정 추가" title="일정 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <div id="eventListContainer" class="item-list"></div>
       </div>
@@ -1613,7 +1625,7 @@
           </div>
           <div style="display:flex; justify-content:space-between; gap:8px;">
             <button type="button" class="filter-pill" data-action="export-csv">엑셀(CSV) 저장</button>
-            <button type="button" class="btn-add" data-action="open-guest">+ 하객 추가</button>
+            <button type="button" class="btn-add" data-action="open-guest" aria-label="하객 추가" title="하객 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
           </div>
         </div>
         <div id="guestListContainer" class="item-list"></div>
@@ -1633,7 +1645,7 @@
       <div id="sub-archive-style">
         <div class="sec-head">
           <h2 class="sec-title">레퍼런스</h2>
-          <button type="button" class="btn-add" data-action="open-style">+ 추가</button>
+          <button type="button" class="btn-add" data-action="open-style" aria-label="추가" title="추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <div id="styleGridContainer" class="mood-grid"></div>
       </div>
@@ -1649,7 +1661,7 @@
       <div id="sub-archive-memo" class="hidden">
         <div class="sec-head">
           <h2 class="sec-title">공유 의사결정 기록</h2>
-          <button type="button" class="btn-add" data-action="open-memo">+ 안건 작성</button>
+          <button type="button" class="btn-add" data-action="open-memo" aria-label="안건 작성" title="안건 작성"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <div id="memoListContainer" class="item-list"></div>
       </div>
@@ -1733,7 +1745,7 @@
             <h2 class="sec-title">계약금 · 중도금 · 잔금 · 융자 내역</h2>
             <p style="font-size:12px; color:var(--text-secondary);">모든 금액은 계약서 기준 천원(1,000원) 단위입니다.</p>
           </div>
-          <button type="button" class="btn-add juam-btn" data-action="open-juam-fund">+ 항목 추가</button>
+          <button type="button" class="btn-add juam-btn" data-action="open-juam-fund" aria-label="항목 추가" title="항목 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <div id="juamFundCatPills" class="pill-scroll"></div>
         <div id="juamFundContainer" class="item-list"></div>
@@ -1746,7 +1758,7 @@
             <h2 class="sec-title">주암 C1 혼수 · 시공 리스트</h2>
             <p style="font-size:12px; color:var(--text-secondary);">단위: 천원 · 상태 버튼을 탭하면 단계가 전환됩니다.</p>
           </div>
-          <button type="button" class="btn-add juam-btn" data-action="open-home-item">+ 혼수 추가</button>
+          <button type="button" class="btn-add juam-btn" data-action="open-home-item" aria-label="혼수 추가" title="혼수 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <div id="juamCatPills" class="pill-scroll"></div>
         <div id="homeApplianceSummary" class="surface tabular" style="padding:14px 18px; font-size:13px; font-weight:600; color:var(--text-secondary);"></div>
@@ -1757,7 +1769,7 @@
       <div id="sub-juam-tasks" class="hidden">
         <div class="sec-head">
           <h2 class="sec-title">2029.02 입주 준비 체크리스트</h2>
-          <button type="button" class="btn-add juam-btn" data-action="open-juam-task">+ 할 일 추가</button>
+          <button type="button" class="btn-add juam-btn" data-action="open-juam-task" aria-label="할 일 추가" title="할 일 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <div id="juamTaskContainer" class="item-list"></div>
       </div>
@@ -2952,14 +2964,7 @@
       };
 
       var vendorViewMode='compare';
-      function normalizePlusActions(root){
-        if(!root)return;
-        Array.prototype.forEach.call(root.querySelectorAll('button'),function(b){
-          if(b.querySelector('svg'))return;
-          var label=(b.textContent||'').trim();
-          if(label.charAt(0)!=='+')return;
-          b.innerHTML=ICON.plus+'<span>'+escapeHtml(label.slice(1).trim())+'</span>';
-        });
+      function normalizePlusActions(root){ /* clean circular + icon buttons preserved */ });
       }
       function coreVendorGroup(type){
         var t=String(type||'').replace(/\s+/g,'');
