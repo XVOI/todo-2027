@@ -2735,7 +2735,7 @@
         var mDate = meta.moveInDate || '2029-02-15';
         document.getElementById('juamTargetLabel').textContent = '입주 목표 ' + mDate;
         document.getElementById('juamDdayBadge').textContent = formatDdayText(mDate);
-        document.getElementById('juamUnitMemo').textContent = meta.unitInfo || '주암 C1 입주 및 혼수 통합 관리';
+        (function(el){ if (el) el.textContent = meta.unitInfo || '주암 C1 입주 및 혼수 통합 관리'; })(document.getElementById('juamUnitMemo'));
 
         // Paid vs Unpaid (excluding 융자금 or showing overall ledger clearly)
         var allFundsTotal = state.juamFunds.reduce(function (s, f) { return s + Number(f.amount || 0); }, 0);
@@ -4638,11 +4638,11 @@
         hideDoneEl.addEventListener('change', renderTasks);
       }
 
-      updateCountdown();
-      setInterval(updateCountdown, 60000);
-      renderAll();
-      normalizePlusActions(document);
-      renderSectionChips();
+      try { updateCountdown(); } catch (e) {}
+      setInterval(function () { try { updateCountdown(); } catch (e) {} }, 60000);
+      try { renderAll(); } catch (e) {}
+      try { normalizePlusActions(document); } catch (e) {}
+      try { renderSectionChips(); } catch (e) {}
       startGitHubSync();
     })();
   </script>
