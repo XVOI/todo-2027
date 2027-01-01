@@ -3081,13 +3081,13 @@
       switchProject=function(proj){originalSwitchProject(proj);renderSectionChips();};
 
       function renderAll() {
-        renderHome();
-        renderTasks();
-        renderBudgetAndVendors();
-        renderScheduleAndGuests();
-        renderArchive();
-        renderJuam();
-        requestAnimationFrame(observeScrollReveals);
+        try { renderHome(); } catch (e) { console.error('renderHome:', e); }
+        try { renderTasks(); } catch (e) { console.error('renderTasks:', e); }
+        try { renderBudgetAndVendors(); } catch (e) { console.error('renderBudgetAndVendors:', e); }
+        try { renderScheduleAndGuests(); } catch (e) { console.error('renderScheduleAndGuests:', e); }
+        try { renderArchive(); } catch (e) { console.error('renderArchive:', e); }
+        try { renderJuam(); } catch (e) { console.error('renderJuam:', e); }
+        try { requestAnimationFrame(observeScrollReveals); } catch (e) {}
       }
 
       /* ===================================================================== */
