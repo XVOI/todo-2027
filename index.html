@@ -248,6 +248,18 @@
       background: var(--signal);
     }
 
+    .sync-banner {
+      margin: 0 0 10px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--warn-soft);
+      color: var(--warn-ink);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      text-align: center;
+    }
+
     @media (max-width: 374px) {
       .topbar-inner { padding: 0 10px; gap: 4px; }
       .proj-btn { padding: 5px 8px; font-size: 11px; }
@@ -453,7 +465,7 @@
       color: var(--text-primary);
     }
 
-    /* Code Copy Box for Netlify Setup */
+    /* Code Copy Box for Setup Snippets */
     .code-snippet-box {
       background: #1D1D1F;
       color: #F5F5F7;
@@ -1271,6 +1283,7 @@
   <div id="toast" class="toast">저장되었습니다</div>
 
   <main class="app-shell">
+    <div id="syncBanner" class="sync-banner hidden"></div>
     <!-- ===================================================================== -->
     <!-- HUB 1: HOME DASHBOARD (PURE WEDDING METRICS + JUAM C1 BRIDGE WIDGET)  -->
     <!-- ===================================================================== -->
@@ -1667,7 +1680,6 @@
 
       var STORAGE_KEY = 'ive_wedding_minseung_boyoung_v7';
       var PREV_V6_KEY = 'ive_wedding_minseung_boyoung_v6';
-      var NETLIFY_CFG_KEY = 'ive_netlify_sync_cfg_v1';
       var WEDDING_TARGET = new Date('2027-07-31T12:30:00+09:00');
       var memoryStore = {};
 
@@ -1683,21 +1695,13 @@
         cloud: '<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>'
       };
 
+      /* 브라우저 저장소를 일절 쓰지 않는다. 이 객체는 메모리 안에서만 동작한다. */
       var safeStorage = {
         get: function (key) {
-          try {
-            return window.localStorage.getItem(key);
-          } catch (e) {
-            return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
-          }
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
         },
         set: function (key, val) {
           memoryStore[key] = String(val);
-          try {
-            window.localStorage.setItem(key, String(val));
-          } catch (e) {
-            // Fallback silently on restricted WebViews
-          }
         }
       };
 
@@ -1709,8 +1713,8 @@
       var taskSortMode = 'order';
       var juamCatFilter = '전체';
       var juamFundCatFilter = '전체';
-      var netlifySyncTimer = null;
-      var netlifyAutoPollTimer = null;
+      var ghSyncTimer = null;
+      var ghPollTimer = null;
       var revealObserver = null;
 
       var WEDDING_CATEGORIES = ['전체', '체크시트', '웨딩홀', '스드메', '웨딩촬영', '본식준비', '청첩장', '예물·예복', '신혼여행', '행정·기타'];
@@ -1963,8 +1967,30 @@
       }
 
       var state = loadState();
+      var ghLastSyncedJSON = JSON.stringify(state);
+
+      function revertToSyncedState() {
+        if (!ghLastSyncedJSON) return;
+        try { state = JSON.parse(ghLastSyncedJSON); } catch (e) {}
+      }
+
+      function ghBlockNotice() {
+        var msg = (GH_CAN_WRITE && !ghLoaded)
+          ? 'GitHub 연결을 확인한 뒤 저장할 수 있습니다 · 새로고침을 눌러 주세요'
+          : '읽기 전용 모드 · 편집은 #token= 링크로 열어 주세요';
+        ghBlockUntil = Date.now() + 350;
+        ghBlockMsg = msg;
+        showToast(msg);
+      }
 
       function saveState(logMsg, skipCloudPush) {
+        if (!(GH_CAN_WRITE && ghLoaded)) {
+          /* 읽기 전용(토큰 없음)이거나 GitHub 연결이 아직 확인되지 않았으면 변경을 되돌린다. */
+          revertToSyncedState();
+          renderAll();
+          ghBlockNotice();
+          return;
+        }
         if (logMsg) {
           var now = new Date();
           var hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
@@ -1975,12 +2001,13 @@
         safeStorage.set(STORAGE_KEY, JSON.stringify(state));
         renderAll();
         if (!skipCloudPush) {
-          scheduleNetlifyPush();
+          scheduleGitHubPush();
         }
       }
 
       var toastTimer = null;
       function showToast(msg) {
+        if (ghBlockUntil && Date.now() < ghBlockUntil && ghBlockMsg) msg = ghBlockMsg;
         var t = document.getElementById('toast');
         if (!t) return;
         t.textContent = msg;
@@ -3541,40 +3568,73 @@
       }
 
       /* ===================================================================== */
-      /* NETLIFY-NATIVE CLOUD SYNC (NETLIFY BLOBS FUNCTION) & PORTABLE BACKUP  */
+      /* GITHUB CONTENTS API SYNC (외부 서버 없음 · 브라우저 저장소 없음)          */
       /* ===================================================================== */
-      var NETLIFY_FN_TEMPLATE = [
-        "// 파일 경로: netlify/functions/sync.mjs (Netlify Blobs 무료 내장 스토리지 사용)",
-        "import { getStore } from '@netlify/blobs';",
-        "",
-        "export default async (req) => {",
-        "  const url = new URL(req.url);",
-        "  const room = (url.searchParams.get('room') || 'minseung-boyoung').replace(/[^a-zA-Z0-9_-]/g, '');",
-        "  const store = getStore('wedding-dashboard');",
-        "  if (req.method === 'GET') {",
-        "    const data = await store.get(room, { type: 'json' });",
-        "    return Response.json(data || { empty: true });",
-        "  }",
-        "  if (req.method === 'POST') {",
-        "    const body = await req.json();",
-        "    await store.setJSON(room, body);",
-        "    return Response.json({ ok: true, updatedAt: body.updatedAt || Date.now() });",
-        "  }",
-        "  return new Response('Method Not Allowed', { status: 405 });",
-        "};"
-      ].join(String.fromCharCode(10));
+      var GH_DEFAULTS = { owner: 'XVOI', repo: 'todo-2027', branch: 'main', path: 'data.json' };
 
-      /* GitHub Pages 이전(2027-01-01): github.io는 새 origin이라 localStorage가 비어 있음.
-         첫 방문부터 클라우드(Netlify Blobs) 데이터를 바로 불러오도록 기본 enabled=true.
-         사용자가 '클라우드 동기화 끄기'를 누르면 저장된 enabled:false가 우선함. */
-      function getNetlifyConfig() {
-        try {
-          var raw = safeStorage.get(NETLIFY_CFG_KEY);
-          if (!raw) return { enabled: true, endpoint: 'https://todo2027.netlify.app/.netlify/functions/sync', room: 'minseung-boyoung' };
-          return Object.assign({ enabled: true, endpoint: 'https://todo2027.netlify.app/.netlify/functions/sync', room: 'minseung-boyoung' }, JSON.parse(raw));
-        } catch (e) {
-          return { enabled: true, endpoint: 'https://todo2027.netlify.app/.netlify/functions/sync', room: 'minseung-boyoung' };
+      function parseUrlParams(str) {
+        var out = {};
+        if (!str) return out;
+        var raw = String(str).replace(/^[?#]/, '');
+        raw.split('&').forEach(function (pair) {
+          if (!pair) return;
+          var idx = pair.indexOf('=');
+          var k = idx === -1 ? pair : pair.slice(0, idx);
+          var v = idx === -1 ? '' : pair.slice(idx + 1);
+          try { v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
+          out[k] = v;
+        });
+        return out;
+      }
+
+      var GH_HASH = parseUrlParams(window.location.hash);
+      var GH_QUERY = parseUrlParams(window.location.search);
+
+      function ghPickParam(keys) {
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          if (Object.prototype.hasOwnProperty.call(GH_HASH, k) && String(GH_HASH[k]).trim() !== '') return String(GH_HASH[k]).trim();
+          if (Object.prototype.hasOwnProperty.call(GH_QUERY, k) && String(GH_QUERY[k]).trim() !== '') return String(GH_QUERY[k]).trim();
         }
+        return '';
+      }
+
+      /* 토큰은 주소 해시(#token=...)에서 메모리 변수로만 읽는다. 어디에도 저장하지 않는다. */
+      var GH = {
+        token: ghPickParam(['token', 'gh_token', 'access_token']),
+        owner: ghPickParam(['owner']) || GH_DEFAULTS.owner,
+        repo: ghPickParam(['repo']) || GH_DEFAULTS.repo,
+        branch: ghPickParam(['branch']) || GH_DEFAULTS.branch,
+        path: (ghPickParam(['path']) || GH_DEFAULTS.path).replace(/^\/+/, '')
+      };
+      var GH_CAN_WRITE = !!GH.token;
+      var ghSha = null;
+      var ghLoaded = false;
+      var localDirty = false;
+      var ghBlockUntil = 0;
+      var ghBlockMsg = '';
+      var GH_READONLY_GUIDE = '읽기 전용 모드 · 편집은 #token= 링크로 열어 주세요';
+      var GH_LOAD_ERR_BANNER = 'GitHub에서 데이터를 불러오지 못했습니다 · 연결을 확인한 뒤 새로고침해 주세요';
+
+      function ghModeLabel() {
+        return GH_CAN_WRITE ? 'GitHub 연결됨' : '읽기 전용';
+      }
+
+      function setTopBanner(text) {
+        var el = document.getElementById('syncBanner');
+        if (!el) return;
+        if (!text) {
+          el.textContent = '';
+          el.classList.add('hidden');
+        } else {
+          el.textContent = text;
+          el.classList.remove('hidden');
+        }
+      }
+
+      function showIdleBanner() {
+        if (!GH_CAN_WRITE) setTopBanner('읽기 전용 모드 · 편집은 주소 끝 #token= 링크로 열어 주세요');
+        else setTopBanner('');
       }
 
       function updateSyncBadgeUI(mode, label) {
@@ -3587,94 +3647,275 @@
         txt.textContent = label;
       }
 
-      function buildNetlifyUrl(cfg) {
-        var base = (cfg.endpoint || 'https://todo2027.netlify.app/.netlify/functions/sync').trim();
-        var sep = base.indexOf('?') === -1 ? '?' : '&';
-        return base + sep + 'room=' + encodeURIComponent((cfg.room || 'minseung-boyoung').trim());
+      function ghContentsUrl(withBust, omitRef) {
+        var pathPart = GH.path.split('/').filter(function (x) { return !!x; }).map(encodeURIComponent).join('/');
+        var url = 'https://api.github.com/repos/' + encodeURIComponent(GH.owner) + '/' + encodeURIComponent(GH.repo) +
+          '/contents/' + pathPart;
+        if (omitRef) return url;
+        url += '?ref=' + encodeURIComponent(GH.branch);
+        if (withBust) url += '&t=' + Date.now();
+        return url;
       }
 
-      function pullFromNetlify(silent) {
-        var cfg = getNetlifyConfig();
-        if (!cfg.enabled) return Promise.resolve(false);
-        return fetch(buildNetlifyUrl(cfg), { method: 'GET', headers: { 'Accept': 'application/json' }, cache: 'no-store' })
+      function ghRawUrl() {
+        var pathPart = GH.path.split('/').filter(function (x) { return !!x; }).map(encodeURIComponent).join('/');
+        return 'https://raw.githubusercontent.com/' + encodeURIComponent(GH.owner) + '/' + encodeURIComponent(GH.repo) +
+          '/' + encodeURIComponent(GH.branch) + '/' + pathPart + '?t=' + Date.now();
+      }
+
+      function ghHeaders(extra) {
+        var h = { 'Accept': 'application/vnd.github+json' };
+        if (GH.token) {
+          h['Authorization'] = 'Bearer ' + GH.token;
+          h['X-GitHub-Api-Version'] = '2022-11-28';
+        }
+        if (extra) {
+          for (var k in extra) {
+            if (Object.prototype.hasOwnProperty.call(extra, k)) h[k] = extra[k];
+          }
+        }
+        return h;
+      }
+
+      function b64DecodeUtf8(b64) {
+        var clean = String(b64 || '').replace(/\s+/g, '');
+        var bin = atob(clean);
+        if (typeof TextDecoder !== 'undefined') {
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return new TextDecoder('utf-8').decode(bytes);
+        }
+        return decodeURIComponent(escape(bin));
+      }
+
+      function b64EncodeUtf8(str) {
+        if (typeof TextEncoder !== 'undefined') {
+          var bytes = new TextEncoder().encode(str);
+          var bin = '';
+          var chunk = 0x8000;
+          for (var i = 0; i < bytes.length; i += chunk) {
+            bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+          }
+          return btoa(bin);
+        }
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+
+      function parseEnvelope(text) {
+        var obj = JSON.parse(text);
+        if (!obj || typeof obj !== 'object') return null;
+        if (obj.payload && typeof obj.payload === 'object') {
+          return {
+            updatedAt: Number(obj.updatedAt) || Number(obj.payload.updatedAt) || 0,
+            actor: obj.actor || '',
+            payload: obj.payload
+          };
+        }
+        /* payload 없이 상태 객체만 들어 있는 파일도 허용 */
+        return { updatedAt: Number(obj.updatedAt) || 0, actor: '', payload: obj };
+      }
+
+      function applyRemoteState(payload) {
+        var updatedAt = Number(payload && payload.updatedAt) || 0;
+        state = ensureReferenceSlots(normalizeCoupleNames(Object.assign(cloneDefault(), payload)));
+        state.juamMeta = Object.assign(cloneDefault().juamMeta, payload.juamMeta || {});
+        if (updatedAt) state.updatedAt = updatedAt;
+        localDirty = false;
+        renderAll();
+      }
+
+      function ghGetViaApi() {
+        return fetch(ghContentsUrl(true), { method: 'GET', headers: ghHeaders(), cache: 'no-store' })
           .then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
-          })
-          .then(function (remote) {
-            updateSyncBadgeUI('live', 'Netlify 동기화');
-            if (remote && !remote.empty && remote.payload) {
-              var remoteTime = Number(remote.updatedAt) || 0;
-              var localTime = Number(state.updatedAt) || 0;
-              if (remoteTime >= localTime || !silent) {
-                state = ensureReferenceSlots(normalizeCoupleNames(Object.assign(cloneDefault(), remote.payload)));
-                state.updatedAt = remoteTime || Date.now();
-                safeStorage.set(STORAGE_KEY, JSON.stringify(state));
-                renderAll();
-                if (!silent) showToast('클라우드 최신 데이터를 불러왔습니다');
-              }
-              return true;
-            } else {
-              // First connection: seed current state to Netlify Blobs
-              return pushToNetlify(silent);
+            if (res.status === 404) return { notFound: true };
+            if (!res.ok) {
+              var err = new Error('HTTP ' + res.status);
+              err.status = res.status;
+              throw err;
             }
-          })
-          .catch(function () {
-            updateSyncBadgeUI('error', '동기화 점검');
-            if (!silent) showToast('클라우드 동기화 서버 연결을 확인해 주세요');
-            return false;
+            return res.json().then(function (j) {
+              if (!j || typeof j.content !== 'string') throw new Error('unexpected contents response');
+              return { sha: j.sha || null, text: b64DecodeUtf8(j.content), via: 'api' };
+            });
           });
       }
 
-      function pushToNetlify(silent) {
-        var cfg = getNetlifyConfig();
-        if (!cfg.enabled) return Promise.resolve(false);
-        var payloadObj = { updatedAt: state.updatedAt || Date.now(), actor: currentActor, payload: state };
-        return fetch(buildNetlifyUrl(cfg), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payloadObj)
-        })
+      function ghGetViaRaw() {
+        return fetch(ghRawUrl(), { method: 'GET', cache: 'no-store' })
           .then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            updateSyncBadgeUI('live', 'Netlify 동기화');
-            if (!silent) showToast('Netlify 클라우드에 동기화되었습니다');
-            return true;
-          })
-          .catch(function () {
-            updateSyncBadgeUI('error', '오프라인 저장');
-            if (!silent) showToast('로컬에 저장됨 (Netlify Function 배포 후 클라우드 연동 가능)');
-            return false;
+            if (res.status === 404) return { notFound: true };
+            if (!res.ok) {
+              var err = new Error('HTTP ' + res.status);
+              err.status = res.status;
+              throw err;
+            }
+            return res.text().then(function (t) {
+              return { sha: null, text: t, via: 'raw' };
+            });
           });
       }
 
-      function scheduleNetlifyPush() {
-        var cfg = getNetlifyConfig();
-        if (!cfg.enabled) return;
-        if (netlifySyncTimer) clearTimeout(netlifySyncTimer);
-        netlifySyncTimer = setTimeout(function () {
-          pushToNetlify(true);
+      function pullFromGitHub(silent, forceApi) {
+        var useApi = GH_CAN_WRITE || !!forceApi;
+        var req;
+        if (useApi) {
+          req = ghGetViaApi().catch(function (err) {
+            /* 토큰 없는 읽기 전용에서 API 한도에 걸리면 raw 경로로 대체 */
+            if (!GH_CAN_WRITE && err && (err.status === 403 || err.status === 429)) return ghGetViaRaw();
+            throw err;
+          });
+        } else {
+          req = ghGetViaRaw();
+        }
+
+        return req.then(function (r) {
+          if (!r) return false;
+          ghLoaded = true;
+          if (r.notFound) {
+            ghSha = null;
+            showIdleBanner();
+            updateSyncBadgeUI('local', GH_CAN_WRITE ? 'data.json 없음' : '읽기 전용');
+            if (!silent) showToast('저장소에 ' + GH.path + ' 파일이 아직 없습니다');
+            return false;
+          }
+          var env = parseEnvelope(r.text);
+          if (!env || !env.payload) throw new Error('invalid data file');
+          var remoteTime = Number(env.updatedAt) || 0;
+          var localTime = Number(state.updatedAt) || 0;
+          if (silent && localDirty) {
+            /* 저장 대기 중인 내 변경이 있으면 원격으로 덮지 않는다 (sha도 그대로 두어 충돌 감지 유지) */
+            if (!ghBlockUntil || Date.now() > ghBlockUntil) {
+              updateSyncBadgeUI('live', ghModeLabel());
+              showIdleBanner();
+            }
+            return true;
+          }
+          if (r.sha) ghSha = r.sha;
+          if (!silent || remoteTime > localTime) {
+            applyRemoteState(env.payload);
+            ghLastSyncedJSON = JSON.stringify(state);
+            if (silent) showToast('다른 기기의 최신 내용을 불러왔습니다');
+            else showToast('GitHub 최신 데이터를 불러왔습니다');
+          } else if (!ghLastSyncedJSON) {
+            ghLastSyncedJSON = JSON.stringify(state);
+          }
+          showIdleBanner();
+          updateSyncBadgeUI('live', ghModeLabel());
+          return true;
+        }).catch(function (err) {
+          var st = err && err.status;
+          var label = '연결 점검';
+          if (st === 401) label = '토큰 확인 필요';
+          else if (st === 403 || st === 429) label = GH_CAN_WRITE ? '권한·한도 확인' : '읽기 제한';
+          updateSyncBadgeUI('error', label);
+          setTopBanner(GH_LOAD_ERR_BANNER);
+          if (!silent) {
+            if (st === 401) showToast('GitHub 토큰이 만료되었거나 잘못되었습니다');
+            else if (st === 403 || st === 429) showToast('GitHub 요청 한도 또는 권한을 확인해 주세요');
+            else showToast('GitHub 연결을 확인해 주세요');
+          }
+          return false;
+        });
+      }
+
+      function pushToGitHub(silent, isRetry) {
+        if (!GH_CAN_WRITE) return Promise.resolve(false);
+        if (!ghLoaded) {
+          showToast('GitHub 연결을 확인한 뒤 저장할 수 있습니다');
+          return Promise.resolve(false);
+        }
+        var now = Date.now();
+        state.updatedAt = now;
+        var envelope = { updatedAt: now, actor: currentActor, payload: state };
+        var body = {
+          message: 'todo2027 update · ' + currentActor + ' · ' + new Date(now).toISOString(),
+          content: b64EncodeUtf8(JSON.stringify(envelope)),
+          branch: GH.branch
+        };
+        if (ghSha) body.sha = ghSha;
+        updateSyncBadgeUI('local', 'GitHub 저장 중…');
+        return fetch(ghContentsUrl(false, true), {
+          method: 'PUT',
+          headers: ghHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify(body),
+          cache: 'no-store'
+        }).then(function (res) {
+          if (res.status === 409 || res.status === 422) {
+            if (!isRetry) {
+              /* 다른 기기가 먼저 저장함 → 최신 sha를 다시 받아 내 변경으로 한 번 더 저장 */
+              return ghGetViaApi().then(function (r) {
+                if (r && r.sha) ghSha = r.sha;
+                return pushToGitHub(true, true);
+              }).then(function (ok) {
+                if (ok) showToast('다른 기기의 저장을 확인하고 내 변경으로 다시 저장했습니다');
+                return ok;
+              });
+            }
+            var ce = new Error('conflict');
+            ce.code = 'conflict';
+            throw ce;
+          }
+          if (res.status === 401 || res.status === 403) {
+            var ae = new Error('HTTP ' + res.status);
+            ae.code = 'auth';
+            throw ae;
+          }
+          if (!res.ok) {
+            var he = new Error('HTTP ' + res.status);
+            he.code = 'http';
+            throw he;
+          }
+          return res.json().then(function (j) {
+            if (j && j.content && j.content.sha) ghSha = j.content.sha;
+            localDirty = false;
+            ghLastSyncedJSON = JSON.stringify(state);
+            showIdleBanner();
+            updateSyncBadgeUI('live', ghModeLabel());
+            if (!silent) showToast('GitHub에 저장되었습니다');
+            return true;
+          });
+        }).catch(function (err) {
+          var code = err && err.code;
+          if (code === 'conflict') {
+            updateSyncBadgeUI('error', '충돌 · 새로고침');
+            showToast('다른 기기와 동시에 수정되어 충돌했습니다 · 새로고침 후 다시 시도해 주세요');
+          } else if (code === 'auth') {
+            updateSyncBadgeUI('error', '토큰 확인 필요');
+            showToast('GitHub 토큰 권한(Contents: Read and write)을 확인해 주세요');
+          } else {
+            updateSyncBadgeUI('error', '저장 실패');
+            showToast('GitHub 저장에 실패했습니다 · 잠시 후 다시 시도해 주세요');
+          }
+          return false;
+        });
+      }
+
+      function scheduleGitHubPush() {
+        if (!GH_CAN_WRITE || !ghLoaded) return;
+        localDirty = true;
+        if (ghSyncTimer) clearTimeout(ghSyncTimer);
+        ghSyncTimer = setTimeout(function () {
+          ghSyncTimer = null;
+          pushToGitHub(true, false);
         }, 450);
       }
 
-      function startNetlifyPolling() {
-        if (netlifyAutoPollTimer) clearInterval(netlifyAutoPollTimer);
-        var cfg = getNetlifyConfig();
-        if (!cfg.enabled) {
-          updateSyncBadgeUI('local', '로컬 저장');
-          return;
-        }
-        pullFromNetlify(true);
-        netlifyAutoPollTimer = setInterval(function () {
-          if (document.visibilityState === 'visible') {
-            pullFromNetlify(true);
-          }
-        }, 20000);
+      function startGitHubSync() {
+        if (ghPollTimer) clearInterval(ghPollTimer);
+        showIdleBanner();
+        updateSyncBadgeUI('local', GH_CAN_WRITE ? 'GitHub 연결 중…' : '읽기 전용 불러오는 중…');
+        pullFromGitHub(false, true);
+        ghPollTimer = setInterval(function () {
+          if (document.visibilityState === 'visible') pullFromGitHub(true, false);
+        }, GH_CAN_WRITE ? 20000 : 30000);
       }
 
       document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'visible' && getNetlifyConfig().enabled) {
-          pullFromNetlify(true);
+        if (document.visibilityState !== 'visible') return;
+        if (GH_CAN_WRITE && localDirty) {
+          pushToGitHub(true, false);
+        } else {
+          pullFromGitHub(true, false);
         }
       });
 
@@ -3696,33 +3937,36 @@
       }
 
       function openSyncSheet() {
-        var cfg = getNetlifyConfig();
-        openSheet('Netlify 동기화 · 데이터 관리',
+        var repoLabel = GH.owner + '/' + GH.repo + ' · ' + GH.path + ' (' + GH.branch + ')';
+        var modeBadge = GH_CAN_WRITE
+          ? '<span class="badge badge-ok">연결됨 · 읽기·쓰기</span>'
+          : '<span class="badge badge-warn">읽기 전용</span>';
+        var guideHtml = GH_CAN_WRITE
+          ? '주소에 <code>#token=</code> 토큰이 연결되어 있어 수정 내용이 GitHub 저장소에 바로 커밋됩니다.'
+          : '지금은 <strong>읽기 전용</strong>입니다. 편집하려면 주소 끝에 <code>#token=발급받은토큰</code>을 붙인 링크를 한 번 북마크해 열어 주세요.';
+
+        openSheet('GitHub 동기화 · 데이터 관리',
           '<div class="surface" style="background:var(--bg); padding:15px 16px; font-size:13px; color:var(--text-secondary); line-height:1.55;">' +
-            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
-              '<strong style="color:var(--text-primary); font-size:14px;">Netlify 배포 & 실시간 공유 (Firebase 불필요)</strong>' +
-              '<span class="badge ' + (cfg.enabled ? 'badge-ok' : 'badge-cat') + '">' + (cfg.enabled ? '연동 켜짐' : '단독 로컬모드') + '</span>' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">' +
+              '<strong style="color:var(--text-primary); font-size:14px;">GitHub 저장소 동기화</strong>' +
+              modeBadge +
             '</div>' +
-            '외부 DB 가입 없이 <strong>Netlify 내장 스토리지(Netlify Blobs)</strong>로 민승·보영 두 사람의 기기를 자동 동기화하거나, 간편 코드/파일로 데이터를 주고받을 수 있습니다.' +
+            '외부 서버 없이 GitHub 저장소 <strong style="color:var(--text-primary);">' + escapeHtml(repoLabel) + '</strong> 파일 하나로 민승·보영 두 사람의 기기를 동기화합니다. 브라우저 로컬 저장소는 사용하지 않습니다.' +
+            '<div style="margin-top:8px;">' + guideHtml + '</div>' +
           '</div>' +
 
+          (GH_CAN_WRITE ? '' :
+            '<div style="background:var(--warn-soft); color:var(--warn-ink); border-radius:14px; padding:11px 14px; font-size:12px; font-weight:600; line-height:1.5; margin-bottom:12px;">' +
+              '읽기 전용 모드 · 변경 내용은 저장되지 않습니다.<br/>편집은 주소 끝 <code>#token=...</code> 북마크로 열어 주세요.' +
+            '</div>') +
+
           '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">' +
-            '<button type="button" class="filter-pill" style="padding:11px 10px; font-weight:700; color:var(--apple-blue); border-color:rgba(0,113,227,0.25); background:var(--juam-surface);" data-action="sync-now">' + ICON.cloud + ' 지금 동기화 새로고침</button>' +
+            '<button type="button" class="filter-pill" style="padding:11px 10px; font-weight:700; color:var(--apple-blue); border-color:rgba(0,113,227,0.25); background:var(--juam-surface);" data-action="sync-now">' + ICON.cloud + ' 지금 GitHub에서 새로고침</button>' +
             '<button type="button" class="filter-pill" style="padding:11px 10px; font-weight:700;" data-action="copy-state-code">동기화 코드 복사</button>' +
           '</div>' +
 
-          '<div class="form-row">' +
-            '<div class="form-group"><label class="form-label">커플 전용 룸 코드 (동일하게 입력)</label>' +
-            '<input id="nl_room" class="form-input" value="' + escapeHtml(cfg.room) + '" placeholder="minseung-boyoung" /></div>' +
-            '<div class="form-group"><label class="form-label">Netlify Function 경로</label>' +
-            '<input id="nl_endpoint" class="form-input" value="' + escapeHtml(cfg.endpoint) + '" placeholder="https://todo2027.netlify.app/.netlify/functions/sync" /></div>' +
-          '</div>' +
-
-          '<button type="button" class="btn-primary" data-action="connect-netlify">' + (cfg.enabled ? '설정 저장 및 클라우드 동기화 테스트' : 'Netlify 자동 동기화 켜기') + '</button>' +
-          (cfg.enabled ? '<button type="button" class="filter-pill" style="width:100%; margin-top:8px;" data-action="disable-netlify">클라우드 동기화 끄기 (로컬 전용 전환)</button>' : '') +
-
-          '<div style="margin-top:16px; padding-top:14px; border-top:0.5px solid var(--hairline);">' +
-            '<div class="form-label">수동 백업 · 기기 간 즉시 이전 (서버 없이도 사용 가능)</div>' +
+          '<div style="padding-top:2px;">' +
+            '<div class="form-label">수동 백업 · 기기 간 즉시 이전</div>' +
             '<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:7px;">' +
               '<button type="button" class="filter-pill" style="font-size:12px; padding:9px 6px;" data-action="backup-json">파일 저장(.json)</button>' +
               '<button type="button" class="filter-pill" style="font-size:12px; padding:9px 6px;" data-action="trigger-restore">파일 불러오기</button>' +
@@ -3732,12 +3976,12 @@
           '</div>' +
 
           '<details style="margin-top:14px; background:var(--bg); border-radius:14px; padding:11px 14px; font-size:12px; color:var(--text-secondary);">' +
-            '<summary style="font-weight:700; color:var(--text-primary); cursor:pointer;">Netlify Blobs 1분 자동 동기화 세팅법 보기</summary>' +
-            '<div style="margin-top:8px; line-height:1.55;">' +
-              '1. GitHub/폴더에 이 <code>index.html</code>과 함께 <code>netlify/functions/sync.mjs</code> 파일을 추가하고 <code>@netlify/blobs</code> 패키지를 설치해 Netlify에 배포하세요.<br/>' +
-              '2. 배포된 사이트에서 위 <strong>[Netlify 자동 동기화 켜기]</strong>를 누르면 두 사람의 변경사항이 실시간 저장·반영됩니다.' +
-              '<div class="code-snippet-box">' + escapeHtml(NETLIFY_FN_TEMPLATE) + '</div>' +
-              '<button type="button" class="filter-pill" style="margin-top:8px; width:100%; font-size:12px;" data-action="copy-netlify-fn">sync.mjs 서버리스 코드 복사하기</button>' +
+            '<summary style="font-weight:700; color:var(--text-primary); cursor:pointer;">GitHub 전용 설정 안내 보기</summary>' +
+            '<div style="margin-top:8px; line-height:1.6;">' +
+              '① GitHub에서 Fine-grained token 하나만 발급: 저장소 <code>' + escapeHtml(GH.owner + '/' + GH.repo) + '</code> · 권한 <code>Contents: Read and write</code>.<br/>' +
+              '② 주소 끝에 <code>#token=토큰</code>을 붙여 폰에 북마크하면, 열자마자 최신 데이터를 읽고 수정 즉시 GitHub에 저장합니다.<br/>' +
+              '③ 토큰은 주소 해시에서만 읽고 브라우저 저장소에 남기지 않습니다. 이 링크를 아는 사람은 저장소에 쓸 수 있으니 공유하지 마세요.<br/>' +
+              '저장 위치: <code>' + escapeHtml(repoLabel) + '</code>' +
             '</div>' +
           '</details>'
         );
@@ -3748,30 +3992,6 @@
             restoreBackupJSON(restoreInput);
           });
         }
-      }
-
-      function saveAndConnectNetlify() {
-        var roomEl = document.getElementById('nl_room');
-        var epEl = document.getElementById('nl_endpoint');
-        var room = (roomEl ? roomEl.value.trim() : '') || 'minseung-boyoung';
-        var endpoint = (epEl ? epEl.value.trim() : '') || 'https://todo2027.netlify.app/.netlify/functions/sync';
-        var cfg = { enabled: true, room: room, endpoint: endpoint };
-        safeStorage.set(NETLIFY_CFG_KEY, JSON.stringify(cfg));
-        updateSyncBadgeUI('local', '연결 중…');
-        startNetlifyPolling();
-        pullFromNetlify(false).then(function (ok) {
-          if (ok) closeSheet();
-        });
-      }
-
-      function disableNetlifySync() {
-        var cfg = getNetlifyConfig();
-        cfg.enabled = false;
-        safeStorage.set(NETLIFY_CFG_KEY, JSON.stringify(cfg));
-        if (netlifyAutoPollTimer) clearInterval(netlifyAutoPollTimer);
-        updateSyncBadgeUI('local', '로컬 저장');
-        closeSheet();
-        showToast('로컬 저장 모드로 전환되었습니다');
       }
 
       function openPasteCodeSheet() {
@@ -4101,18 +4321,8 @@
           case 'close-sheet':
             closeSheet();
             break;
-          case 'connect-netlify':
-            saveAndConnectNetlify();
-            break;
-          case 'disable-netlify':
-            disableNetlifySync();
-            break;
           case 'sync-now':
-            if (!getNetlifyConfig().enabled) {
-              saveAndConnectNetlify();
-            } else {
-              pullFromNetlify(false);
-            }
+            pullFromGitHub(false, true);
             break;
           case 'copy-state-code':
             copyTextSafe(JSON.stringify(state), '현재 전체 데이터 코드가 복사되었습니다 (카톡 등으로 전달 가능)');
@@ -4122,9 +4332,6 @@
             break;
           case 'apply-paste-code':
             applyPastedStateCode();
-            break;
-          case 'copy-netlify-fn':
-            copyTextSafe(NETLIFY_FN_TEMPLATE, 'netlify/functions/sync.mjs 코드가 복사되었습니다');
             break;
           case 'backup-json':
             downloadBackupJSON();
@@ -4144,7 +4351,7 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
       renderAll();
-      startNetlifyPolling();
+      startGitHubSync();
     })();
   </script>
 </body>
