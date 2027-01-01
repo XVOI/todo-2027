@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>민승 & 보영 WEDDING (27.07) · 주암 C1 (29.02)</title>
   <!-- Pretendard Variable Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
@@ -1375,9 +1378,11 @@
       .task-control-row #taskSortBtn { max-width: 124px; overflow: hidden; text-overflow: ellipsis; }
     }
 
-  
-        /* Jonathan Ive crisp D-day typography */
-    .dday-row { display: flex; align-items: baseline; justify-content: flex-start; margin-bottom: 14px !important; }
+
+    /* Standalone review pass: reduce viewport occlusion and keep dense lists legible. */
+    .app-shell { padding-bottom: calc(156px + env(safe-area-inset-bottom, 14px)); scroll-padding-bottom: calc(156px + env(safe-area-inset-bottom, 14px)); }
+    /* Final D-day typography: crisp Inter 800, tight -0.02em tracking, no stroke. */
+    .dday-row { justify-content: flex-start !important; margin-bottom: 14px !important; }
     .dday-badge {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Pretendard Variable", Pretendard, sans-serif !important;
       font-size: clamp(48px, 13vw, 56px) !important;
@@ -1391,20 +1396,31 @@
     }
     .dday-badge::before { display: none !important; content: none !important; }
     .venue-chip { display: none !important; }
-      .btn-add {
-      width: 34px !important;
-      height: 34px !important;
-      min-width: 34px !important;
-      padding: 0 !important;
-      border-radius: 999px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      line-height: 1 !important;
-    }
-    .btn-add svg { width: 16px; height: 16px; display: block; }
+    #view-budget > .segmented, .vendor-mode-toggle { display: none !important; }
+    .vendor-list { display: grid; gap: 8px; }
+    .vendor-group { margin: 0; border-radius: 14px; }
+    .vendor-group summary { min-height: 50px; padding: 12px 14px; }
+    .vendor-group summary .vg-title { font-size: 14px; font-weight: 750; }
+    .vendor-group summary .vg-count { font-size: 11px; color: var(--text-secondary); background: var(--bg); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+    .vendor-group-content { padding: 0 12px 10px; }
+    .vendor-row { display: grid; grid-template-columns: minmax(0,1fr) 36px; align-items: start; gap: 6px; border-top: 1px solid var(--hairline); }
+    .vendor-item { min-width: 0; }
+    .vendor-item summary { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 8px 2px; list-style: none; cursor: pointer; }
+    .vendor-item summary::-webkit-details-marker { display: none; }
+    .vendor-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; }
+    .vendor-state { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; color: var(--text-secondary); font-size: 10px; white-space: nowrap; }
+    .vendor-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #A1A1A6; }
+    .vendor-state.confirmed::before { background: var(--apple-blue); } .vendor-state.hold::before { background: var(--signal); }
+    .vendor-price { flex: 0 0 auto; font-size: 12px; font-weight: 750; white-space: nowrap; }
+    .vendor-instagram { width: 34px; height: 34px; margin-top: 6px; border: 1px solid var(--hairline); border-radius: 11px; display: grid; place-items: center; color: var(--apple-blue); text-decoration: none; font-size: 10px; font-weight: 800; }
+    .vendor-instagram.missing { visibility: hidden; pointer-events: none; }
+    .vendor-detail { padding: 0 4px 11px; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+    .vendor-detail p { margin: 4px 0; } .vendor-detail .candidate-next { margin-top: 5px; }
+    .vendor-group-empty { font-size: 12px; color: var(--text-tertiary); padding: 10px 2px; }
+    .vendor-group.studio-group summary { color: var(--text-secondary); }
+    .vendor-reference-thumb { display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 10px; margin: 6px 0; }
+    @media (max-width: 360px) { .vendor-row { grid-template-columns: minmax(0,1fr) 32px; gap: 4px; } .vendor-item summary { gap: 5px; } .vendor-name { font-size: 12px; } .vendor-price { font-size: 11px; } .vendor-state { font-size: 9px; } .vendor-instagram { width: 30px; height: 30px; } }
   </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap">
 </head>
 <body>
   <noscript>
@@ -1445,8 +1461,8 @@
     <section id="view-home" class="tab-view">
       <div class="hero-card">
         <div class="hero-eyebrow">
-          <span>2027. 07. 31 (토) 12:30</span>
-          <span id="totalProgressLabel" class="tabular" style="color:var(--apple-blue);">0%</span>
+          <span>민승 · 보영 &nbsp;|&nbsp; 2027. 07. 31 (토) 12:30</span>
+          <span id="totalProgressLabel" class="tabular" style="color:var(--apple-blue);">웨딩 준비율 0%</span>
         </div>
         <div class="dday-row">
           <div id="ddayBadge" class="dday-badge tabular">D-000</div>
@@ -1482,14 +1498,14 @@
 
       <!-- Urgent Wedding Tasks -->
       <div class="sec-head">
-        <h2 class="sec-title">할 일</h2>
+        <h2 class="sec-title">다가오는 웨딩 우선 할 일</h2>
         <button type="button" class="filter-pill" data-action="switch-hub" data-hub="tasks">전체 보기</button>
       </div>
       <div id="homeUrgentList" class="item-list" style="margin-bottom:18px;"></div>
 
       <!-- Recent Sync Activity -->
       <div class="sec-head">
-        <h2 class="sec-title">최근 변경</h2>
+        <h2 class="sec-title">최근 변경 기록</h2>
       </div>
       <div id="homeActivityList" class="surface" style="padding:14px 18px;"></div>
 
@@ -1501,7 +1517,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#86868B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           </div>
           <div id="homeBudgetVal" class="metric-val tabular">0만 원</div>
-          <div id="homeBudgetSub" class="metric-sub tabular"></div><div class="progress-bar-wrap home-spend-gauge"><div id="homeSpendGauge" class="progress-bar-fill" style="width:0%"></div></div><div id="homeSpendCaption" class="metric-sub">확정 지출 0%</div>
+          <div id="homeBudgetSub" class="metric-sub tabular">예정 결제와 전체 예산</div><div class="progress-bar-wrap home-spend-gauge"><div id="homeSpendGauge" class="progress-bar-fill" style="width:0%"></div></div><div id="homeSpendCaption" class="metric-sub">확정 지출 0%</div>
         </div>
         <div class="metric-card" data-action="go-guests">
           <div class="metric-lbl">
@@ -1521,15 +1537,15 @@
     <section id="view-tasks" class="tab-view hidden">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">할 일</h2>
+          <h2 class="sec-title">웨딩 준비 체크리스트</h2>
         </div>
-        <button type="button" class="btn-add" data-action="open-task" aria-label="항목 추가" title="항목 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" class="btn-add" data-action="open-task">+ 항목 추가</button>
       </div>
 
       <div class="segmented" id="taskRoleSeg">
         <button type="button" class="seg-btn active" data-action="task-role" data-role="ALL">전체</button>
-        <button type="button" class="seg-btn" data-action="task-role" data-role="민승">민승</button>
-        <button type="button" class="seg-btn" data-action="task-role" data-role="보영">보영</button>
+        <button type="button" class="seg-btn" data-action="task-role" data-role="민승">민승 담당</button>
+        <button type="button" class="seg-btn" data-action="task-role" data-role="보영">보영 담당</button>
         <button type="button" class="seg-btn" data-action="task-role" data-role="공동">공동</button>
       </div>
 
@@ -1543,7 +1559,7 @@
           미완료만 보기
         </label>
         <div style="display:flex; align-items:center; gap:8px;">
-          <button type="button" id="taskSortBtn" class="filter-pill" style="padding:5px 10px; font-size:11.5px;" data-action="toggle-task-sort">정렬: 기본순</button>
+          <button type="button" id="taskSortBtn" class="filter-pill" style="padding:5px 10px; font-size:11.5px;" data-action="toggle-task-sort">정렬: 마감일순</button>
           <span id="taskCountLabel" style="font-size:12px; color:var(--text-tertiary);" class="tabular">0개 항목</span>
         </div>
       </div>
@@ -1578,8 +1594,8 @@
 
       <div id="sub-budget-vendors" class="hidden">
         <div class="sec-head">
-          <h2 class="sec-title">업체</h2>
-          <button type="button" class="btn-add" data-action="open-vendor" aria-label="업체 등록" title="업체 등록"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <h2 class="sec-title">업체 견적 비교 카드</h2>
+          <button type="button" class="btn-add" data-action="open-vendor">+ 업체 등록</button>
         </div>
         <div id="vendorSnapContainer" class="snap-carousel"></div>
       </div>
@@ -1598,7 +1614,7 @@
       <div id="sub-schedule-timeline">
         <div class="sec-head">
           <h2 class="sec-title">웨딩 캘린더 타임라인</h2>
-          <button type="button" class="btn-add" data-action="open-event" aria-label="일정 추가" title="일정 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" class="btn-add" data-action="open-event">+ 일정 추가</button>
         </div>
         <div id="eventListContainer" class="item-list"></div>
       </div>
@@ -1625,9 +1641,10 @@
           </div>
           <div style="display:flex; justify-content:space-between; gap:8px;">
             <button type="button" class="filter-pill" data-action="export-csv">엑셀(CSV) 저장</button>
-            <button type="button" class="btn-add" data-action="open-guest" aria-label="하객 추가" title="하객 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" class="btn-add" data-action="open-guest">+ 하객 추가</button>
           </div>
         </div>
+        <div id="guestFilter" class="pill-scroll" aria-label="하객 측 필터"></div>
         <div id="guestListContainer" class="item-list"></div>
       </div>
     </section>
@@ -1644,8 +1661,8 @@
 
       <div id="sub-archive-style">
         <div class="sec-head">
-          <h2 class="sec-title">레퍼런스</h2>
-          <button type="button" class="btn-add" data-action="open-style" aria-label="추가" title="추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <h2 class="sec-title">스타일 참고</h2>
+          <button type="button" class="btn-add" data-action="open-style">+ 추가</button>
         </div>
         <div id="styleGridContainer" class="mood-grid"></div>
       </div>
@@ -1661,7 +1678,7 @@
       <div id="sub-archive-memo" class="hidden">
         <div class="sec-head">
           <h2 class="sec-title">공유 의사결정 기록</h2>
-          <button type="button" class="btn-add" data-action="open-memo" aria-label="안건 작성" title="안건 작성"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" class="btn-add" data-action="open-memo">+ 안건 작성</button>
         </div>
         <div id="memoListContainer" class="item-list"></div>
       </div>
@@ -1745,7 +1762,7 @@
             <h2 class="sec-title">계약금 · 중도금 · 잔금 · 융자 내역</h2>
             <p style="font-size:12px; color:var(--text-secondary);">모든 금액은 계약서 기준 천원(1,000원) 단위입니다.</p>
           </div>
-          <button type="button" class="btn-add juam-btn" data-action="open-juam-fund" aria-label="항목 추가" title="항목 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" class="btn-add juam-btn" data-action="open-juam-fund">+ 항목 추가</button>
         </div>
         <div id="juamFundCatPills" class="pill-scroll"></div>
         <div id="juamFundContainer" class="item-list"></div>
@@ -1758,7 +1775,7 @@
             <h2 class="sec-title">주암 C1 혼수 · 시공 리스트</h2>
             <p style="font-size:12px; color:var(--text-secondary);">단위: 천원 · 상태 버튼을 탭하면 단계가 전환됩니다.</p>
           </div>
-          <button type="button" class="btn-add juam-btn" data-action="open-home-item" aria-label="혼수 추가" title="혼수 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" class="btn-add juam-btn" data-action="open-home-item">+ 혼수 추가</button>
         </div>
         <div id="juamCatPills" class="pill-scroll"></div>
         <div id="homeApplianceSummary" class="surface tabular" style="padding:14px 18px; font-size:13px; font-weight:600; color:var(--text-secondary);"></div>
@@ -1769,7 +1786,7 @@
       <div id="sub-juam-tasks" class="hidden">
         <div class="sec-head">
           <h2 class="sec-title">2029.02 입주 준비 체크리스트</h2>
-          <button type="button" class="btn-add juam-btn" data-action="open-juam-task" aria-label="할 일 추가" title="할 일 추가"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" class="btn-add juam-btn" data-action="open-juam-task">+ 할 일 추가</button>
         </div>
         <div id="juamTaskContainer" class="item-list"></div>
       </div>
@@ -1846,12 +1863,28 @@
         }
       };
 
-      var currentActor = '민승';
+      function initialActor() {
+        var raw = String(window.location.hash || '').replace(/^#/, '');
+        var who = '';
+        raw.split('&').forEach(function (part) {
+          var i = part.indexOf('=');
+          if (i < 0 || part.slice(0, i) !== 'who') return;
+          try { who = decodeURIComponent(part.slice(i + 1).replace(/\+/g, ' ')).trim(); } catch (e) { who = ''; }
+        });
+        if (who === '민승' || who === '보영') return who;
+        var ua = (navigator && navigator.userAgent) || '';
+        if (/Android/i.test(ua)) return '보영';
+        if (/iPhone|iPod/i.test(ua)) return '민승';
+        return '민승';
+      }
+      var currentActor = initialActor();
+      document.getElementById('actorGroom').classList.toggle('active', currentActor === '민승');
+      document.getElementById('actorBride').classList.toggle('active', currentActor === '보영');
       var currentHub = 'home';
       var lastWeddingHub = 'home';
       var taskRoleFilter = 'ALL';
       var taskCatFilter = '전체';
-      var taskSortMode = 'order';
+      var taskSortMode = 'due';
       var juamCatFilter = '전체';
       var juamFundCatFilter = '전체';
       var ghSyncTimer = null;
@@ -2372,7 +2405,7 @@
         var doneTasks = state.tasks.filter(function (t) { return t.done; }).length;
         var pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
 
-        document.getElementById('totalProgressLabel').textContent = '' + pct + '% (' + doneTasks + '/' + totalTasks + ')';
+        document.getElementById('totalProgressLabel').textContent = '웨딩 준비율 ' + pct + '% (' + doneTasks + '/' + totalTasks + ')';
         document.getElementById('heroProgressBar').style.width = pct + '%';
 
         var planSum = roundMoney(state.budgets.reduce(function (s, b) { return s + (Number(b.plan) || 0); }, 0));
@@ -2735,7 +2768,8 @@
         var mDate = meta.moveInDate || '2029-02-15';
         document.getElementById('juamTargetLabel').textContent = '입주 목표 ' + mDate;
         document.getElementById('juamDdayBadge').textContent = formatDdayText(mDate);
-        (function(el){ if (el) el.textContent = meta.unitInfo || '주암 C1 입주 및 혼수 통합 관리'; })(document.getElementById('juamUnitMemo'));
+        var juamUnitMemo = document.getElementById('juamUnitMemo');
+        if (juamUnitMemo) juamUnitMemo.textContent = meta.unitInfo || '주암 C1 입주 및 혼수 통합 관리';
 
         // Paid vs Unpaid (excluding 융자금 or showing overall ledger clearly)
         var allFundsTotal = state.juamFunds.reduce(function (s, f) { return s + Number(f.amount || 0); }, 0);
@@ -2963,76 +2997,97 @@
         document.getElementById('homeSpendCaption').textContent='확정 지출 '+pct+'% · '+fmtMan(a)+' / '+fmtMan(p);
       };
 
-      var vendorViewMode='compare';
-      function normalizePlusActions(root){ /* clean circular + icon buttons preserved */ }
+      function normalizePlusActions(root){
+        if(!root)return;
+        Array.prototype.forEach.call(root.querySelectorAll('button'),function(b){
+          if(b.querySelector('svg'))return;
+          var label=(b.textContent||'').trim();
+          if(label.charAt(0)!=='+')return;
+          b.innerHTML=ICON.plus+'<span>'+escapeHtml(label.slice(1).trim())+'</span>';
+        });
+      }
       function coreVendorGroup(type){
-        var t=String(type||'').replace(/\s+/g,'');
-        if(t==='혼주한복')return 'hanbok';
-        if(t==='본식스냅')return 'wedding-snap';
-        if(t==='아이폰스냅')return 'iphone-snap';
-        return '';
+        var t=String(type||'').replace(/[\s·]/g,'').toLocaleLowerCase();
+        if(t.indexOf('본식스냅')>=0)return 'wedding-snap';
+        if(t.indexOf('아이폰스냅')>=0)return 'iphone-snap';
+        if(t.indexOf('혼주한복')>=0)return 'hanbok';
+        if(t.indexOf('예복')>=0)return 'formalwear';
+        if(t.indexOf('스튜디오')>=0)return 'studio';
+        return 'other';
       }
       function vendorSocialUrl(v){
         var direct=String(v&&v.link||'');
-        if (/^https?:\/\//i.test(direct))return direct;
+        if(/^https?:\/\/(?:www\.)?instagram\.com\//i.test(direct))return direct;
         var text=String((v&&v.pros)||'')+' '+String((v&&v.cons)||'');
-        var m=text.match(/https?:\/\/[^\s|)]+/i);
+        var m=text.match(/https?:\/\/(?:www\.)?instagram\.com\/[^\s|)]+/i);
         return m?m[0].replace(/[.,;]+$/,''):'';
       }
-      function vendorStatusClass(v){var st=candidateStatus(v);return st==='확정'?'badge-ok':st==='보류'?'badge-warn':'badge-cat';}
+      function vendorStatusText(v){
+        var s=String(v&&v.status||'비교중');
+        if(s==='계약완료'||s==='확정'||s==='계약')return '확정';
+        if(s==='보류')return '보류';
+        return s;
+      }
       function vendorRow(v){
-        var status=candidateStatus(v),price=Number(v.quote)>0?fmtMan(v.quote):'가격 문의';
-        return '<div class="candidate-row"><div class="candidate-head"><span class="candidate-name">'+escapeHtml(v.name||'업체')+'</span><span class="badge '+vendorStatusClass(v)+'">'+escapeHtml(status)+'</span></div><div class="candidate-second"><span class="candidate-price tabular">'+escapeHtml(price)+'</span><button type="button" class="candidate-next" data-action="open-vendor" data-id="'+escapeHtml(v.id||'')+'">상세 '+ICON.chevron+'</button></div></div>';
+        var status=vendorStatusText(v),url=vendorSocialUrl(v),price=Number(v.quote)>0?fmtMan(v.quote):'가격 문의';
+        var stateClass=status==='확정'?'confirmed':(status==='보류'?'hold':'');
+        return '<div class="vendor-row"><details class="vendor-item"><summary><span class="vendor-name">'+escapeHtml(v.name||'업체')+'</span><span class="vendor-state '+stateClass+'">'+escapeHtml(status)+'</span><span class="vendor-price tabular">'+escapeHtml(price)+'</span></summary><div class="vendor-detail">'+(v.pros?'<p>'+escapeHtml(v.pros)+'</p>':'')+(v.cons?'<p>확인할 점 · '+escapeHtml(v.cons)+'</p>':'')+'<button type="button" class="candidate-next" data-action="open-vendor" data-id="'+escapeHtml(v.id||'')+'">상세 · 수정 '+ICON.chevron+'</button></div></details>'+(url?'<a class="vendor-instagram" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeHtml(v.name||'업체')+' Instagram">IG ↗</a>':'<span class="vendor-instagram missing" aria-hidden="true"></span>')+'</div>';
+      }
+      function styleReferenceRow(x){
+        var url=vendorSocialUrl({pros:x.note||'',link:x.link||''});
+        return '<div class="vendor-row"><details class="vendor-item"><summary><span class="vendor-name">'+escapeHtml(x.title||'스타일 참고')+'</span><span class="vendor-state">'+escapeHtml(x.cat||'참고')+'</span><span class="vendor-price">참고</span></summary><div class="vendor-detail">'+(x.img?'<img class="vendor-reference-thumb" src="'+escapeHtml(x.img)+'" alt="">':'')+(x.note?'<p>'+escapeHtml(x.note)+'</p>':'')+'<button type="button" class="candidate-next" data-action="open-style" data-id="'+escapeHtml(x.id||'')+'">참고 정보 '+ICON.chevron+'</button></div></details>'+(url?'<a class="vendor-instagram" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeHtml(x.title||'스타일')+' Instagram">IG ↗</a>':'<span class="vendor-instagram missing" aria-hidden="true"></span>')+'</div>';
       }
       var originalRenderBudgetAndVendors=renderBudgetAndVendors;
       renderBudgetAndVendors=function(){
         originalRenderBudgetAndVendors();
-        var root=document.getElementById('sub-budget-vendors'),box=document.getElementById('vendorSnapContainer');
-        if(root&&box){
-          var toggle=document.getElementById('vendorModeToggle');
-          if(!toggle){toggle=document.createElement('div');toggle.id='vendorModeToggle';toggle.className='vendor-mode-toggle';box.parentNode.insertBefore(toggle,box);}
-          toggle.innerHTML='<button type="button" class="'+(vendorViewMode==='compare'?'active':'')+'" data-action="toggle-vendor-mode" data-mode="compare">비교 보기</button><button type="button" class="'+(vendorViewMode==='photos'?'active':'')+'" data-action="toggle-vendor-mode" data-mode="photos">사진 보기</button>';
-          var vendors=state.vendors||[];
-          var photoVendors=vendors.filter(function(v){var g=coreVendorGroup(v.type);return g==='wedding-snap'||g==='iphone-snap';});
-          if(vendorViewMode==='photos'){
-            box.className='vendor-list vendor-photo-list';
-            box.innerHTML=photoVendors.length?photoVendors.map(function(v){
-              var url=vendorSocialUrl(v),img=String(v.img||v.image||'');
-              return '<div class="vendor-photo-item"><div class="vendor-photo-thumb">'+(img?'<img src="'+escapeHtml(img)+'" alt="">':ICON.camera)+'</div><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b>'+escapeHtml(v.name||'업체')+'</b><span class="badge '+vendorStatusClass(v)+'">'+escapeHtml(candidateStatus(v))+'</span></div><div class="metric-sub tabular">'+escapeHtml(Number(v.quote)>0?fmtMan(v.quote):'가격 문의')+'</div>'+(url?'<a class="vendor-photo-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener">Instagram</a>':'<button type="button" class="candidate-next" data-action="open-vendor" data-id="'+escapeHtml(v.id||'')+'">상세 '+ICON.chevron+'</button>')+'</div></div>';
-            }).join(''):'<div class="vendor-photo-empty">사진 후보 없음</div>';
-          }else{
-            var groupDefs=[
-              {key:'hanbok',label:'혼주 한복'},
-              {key:'wedding-snap',label:'본식 스냅'},
-              {key:'iphone-snap',label:'아이폰 스냅'}
-            ];
-            box.className='vendor-list';
-            box.innerHTML=groupDefs.map(function(g){
-              var list=vendors.filter(function(v){return coreVendorGroup(v.type)===g.key;});
-              var content=list.length?list.map(vendorRow).join(''):'<div class="vendor-group-empty">후보 없음 · <button type="button" class="candidate-next" data-action="open-vendor">+ 업체 추가</button></div>';
-              return '<details class="vendor-group"><summary><span class="vg-title">'+g.label+'</span><span class="vg-count">'+list.length+'개</span><span class="vendor-toggle-icon">'+ICON.chevron+'</span></summary><div class="vendor-group-content">'+content+'</div></details>';
-            }).join('');
-          }
-          normalizePlusActions(box);
+        var box=document.getElementById('vendorSnapContainer');
+        if(!box)return;
+        var vendors=Array.isArray(state.vendors)?state.vendors:[];
+        var styles=Array.isArray(state.styles)?state.styles:[];
+        function section(key,label,list,renderer,extraClass){
+          var content=list.length?list.map(renderer).join(''):'<div class="vendor-group-empty">등록된 항목이 없습니다'+(key==='formalwear'?' · 업체를 만들지 않고 빈 상태로 표시합니다':'')+'</div>';
+          return '<details class="vendor-group '+(extraClass||'')+'" data-vendor-group="'+key+'"><summary><span class="vg-title">'+label+'</span><span class="vg-count">'+list.length+(key==='style-ref'?'개 참고':'개')+'</span><span class="vendor-toggle-icon">'+ICON.chevron+'</span></summary><div class="vendor-group-content">'+content+'</div></details>';
         }
-        var budget=document.getElementById('budgetListContainer');
-        if(budget){
-          Array.prototype.forEach.call(budget.children,function(el,i){var b=state.budgets[i];if(!b||!/(드레스|스냅|영상|웨딩밴드|혼주|여행)/.test(b.cat||''))return;if(!el.querySelector('.budget-vendor-link'))el.insertAdjacentHTML('beforeend','<button type="button" class="budget-toggle budget-vendor-link" data-action="prep-vendors">관련 업체 보기 '+ICON.chevron+'</button>');});
-          var old=document.getElementById('budgetVisibilityToggle');
-          if(!old){old=document.createElement('button');old.id='budgetVisibilityToggle';old.className='budget-toggle';old.setAttribute('data-action','toggle-unknown-budgets');budget.parentNode.insertBefore(old,budget);}
-          old.textContent=showUnknownBudgets?'미정 항목 숨기기':'미정 항목 보기';
-          Array.prototype.forEach.call(budget.children,function(el,i){var b=state.budgets[i];if(!b)return;var actual=getBudgetActual(b);el.style.display=showUnknownBudgets||actual!==0?'':'none';});
-          normalizePlusActions(budget);
-        }
+        var snap=vendors.filter(function(v){return coreVendorGroup(v.type)==='wedding-snap';});
+        var iphone=vendors.filter(function(v){return coreVendorGroup(v.type)==='iphone-snap';});
+        var hanbok=vendors.filter(function(v){return coreVendorGroup(v.type)==='hanbok';});
+        var formal=vendors.filter(function(v){return coreVendorGroup(v.type)==='formalwear';});
+        var studios=vendors.filter(function(v){return coreVendorGroup(v.type)==='studio';});
+        var other=vendors.filter(function(v){return ['wedding-snap','iphone-snap','hanbok','formalwear','studio'].indexOf(coreVendorGroup(v.type))<0;});
+        var refs=styles.slice();
+        var referenceCount=refs.length;
+        var firstFour=[
+          section('wedding-snap','본식 스냅',snap,vendorRow,''),
+          section('iphone-snap','아이폰 스냅',iphone,vendorRow,''),
+          section('hanbok','혼주 한복',hanbok,vendorRow,''),
+          '<details class="vendor-group" data-vendor-group="style-ref"><summary><span class="vg-title">예복 · 부케 · 티아라 참고</span><span class="vg-count">'+referenceCount+'개 참고</span><span class="vendor-toggle-icon">'+ICON.chevron+'</span></summary><div class="vendor-group-content">'+(refs.length?refs.map(styleReferenceRow).join(''):'<div class="vendor-group-empty">스타일 참고가 없습니다</div>')+'</div></details>'
+        ];
+        if(formal.length) firstFour[3]=section('formalwear','예복 업체',formal,vendorRow,'');
+        var tail='';
+        if(studios.length)tail+=section('studio','기타 후보 · 스튜디오',studios,vendorRow,'studio-group');
+        if(other.length)tail+=section('other','기타 업체',other,vendorRow,'');
+        box.className='vendor-list';
+        box.innerHTML=firstFour.join('')+tail;
+        normalizePlusActions(box);
       };
 
+      var guestFilter='ALL';
       var originalRenderScheduleAndGuests=renderScheduleAndGuests;
       renderScheduleAndGuests=function(){originalRenderScheduleAndGuests();
-        var cont=document.getElementById('guestListContainer');if(cont){var prior=cont.previousElementSibling;if(prior&&prior.classList.contains('guest-side-summary'))prior.remove();var totals={'민승':0,'보영':0};state.guests.forEach(function(g){totals[g.side]=(totals[g.side]||0)+Number(g.count||0);});cont.insertAdjacentHTML('beforebegin','<div class="guest-side-summary"><div class="guest-side-card"><small>민승 측</small><b>'+totals['민승']+'명</b></div><div class="guest-side-card"><small>보영 측</small><b>'+totals['보영']+'명</b></div></div>');}
+        var cont=document.getElementById('guestListContainer');
+        if(!cont)return;
+        var prior=cont.previousElementSibling;
+        if(prior&&prior.classList.contains('guest-side-summary'))prior.remove();
+        var totals={'민승':0,'보영':0};
+        state.guests.forEach(function(g){totals[g.side]=(totals[g.side]||0)+Number(g.count||0);});
+        cont.insertAdjacentHTML('beforebegin','<div class="guest-side-summary"><div class="guest-side-card"><small>민승 측</small><b>'+totals['민승']+'명</b></div><div class="guest-side-card"><small>보영 측</small><b>'+totals['보영']+'명</b></div></div>');
+        var filterEl=document.getElementById('guestFilter');
+        if(filterEl){filterEl.innerHTML=[['ALL','전체'],['민승','민승 측'],['보영','보영 측']].map(function(x){return '<button type="button" class="filter-pill '+(guestFilter===x[0]?'active':'')+'" data-action="guest-filter" data-side="'+x[0]+'">'+x[1]+'</button>';}).join('');}
+        Array.prototype.forEach.call(cont.querySelectorAll('.item-row'),function(row){var g=state.guests.find(function(x){return String(x.id)===row.getAttribute('data-id');});row.classList.toggle('hidden',!!g&&guestFilter!=='ALL'&&g.side!==guestFilter);});
       };
       var originalRenderArchive=renderArchive;
       renderArchive=function(){originalRenderArchive();
-        var grid=document.getElementById('styleGridContainer');if(grid){var grouped={};(state.styles||[]).forEach(function(s){(grouped[s.cat||'기타']=grouped[s.cat||'기타']||[]).push(s);});grid.className='';grid.innerHTML=Object.keys(grouped).length?Object.keys(grouped).sort().map(function(cat){return '<details class="record-category"><summary>'+escapeHtml(cat)+' <span style="color:var(--text-tertiary)">· '+grouped[cat].length+'</span></summary><div class="record-category-body">'+grouped[cat].map(function(s){var has=!!s.img,matched=s.groomLike&&s.brideLike;var ig=(s.note||'').match(/https?:\/\/[^\s]+instagram\.com[^\s]*/i);return '<div class="record-card '+(has?'has-photo':'')+'">'+(has?'<img class="record-thumb" src="'+escapeHtml(s.img)+'" alt="">':'')+'<div><div style="font-weight:700">'+escapeHtml(s.title)+(matched?' <span class="badge badge-ok">MATCH</span>':'')+'</div><div class="metric-sub">'+escapeHtml(s.note||'')+'</div>'+(ig?'<a class="record-instagram" href="'+escapeHtml(ig[0])+'" target="_blank" rel="noopener">Instagram 열기 ↗</a>':'')+'<div class="record-likes"><button class="pay-chip '+(s.groomLike?'paid':'')+'" data-action="style-like" data-id="'+escapeHtml(s.id)+'" data-who="groom">'+(s.groomLike?'♥':'♡')+' 민승</button><button class="pay-chip '+(s.brideLike?'paid':'')+'" data-action="style-like" data-id="'+escapeHtml(s.id)+'" data-who="bride">'+(s.brideLike?'♥':'♡')+' 보영</button></div></div></div>';}).join('')+'</div></details>';}).join(''):'<div class="vendor-photo-empty">저장된 항목이 없습니다.</div>'; }
+        var grid=document.getElementById('styleGridContainer');if(grid){var grouped={};(state.styles||[]).forEach(function(s){(grouped[s.cat||'기타']=grouped[s.cat||'기타']||[]).push(s);});grid.className='';grid.innerHTML=Object.keys(grouped).length?Object.keys(grouped).sort().map(function(cat){return '<details class="record-category"><summary>'+escapeHtml(cat)+' <span style="color:var(--text-tertiary)">· '+grouped[cat].length+'</span></summary><div class="record-category-body">'+grouped[cat].map(function(s){var has=!!s.img,matched=s.groomLike&&s.brideLike;var ig=(s.note||'').match(/https?:\/\/[^\s]+instagram\.com[^\s]*/i);return '<div class="record-card '+(has?'has-photo':'')+'">'+(has?'<img class="record-thumb" src="'+escapeHtml(s.img)+'" alt="">':'')+'<div><div style="font-weight:700">'+escapeHtml(s.title)+(matched?' <span class="badge badge-ok">MATCH</span>':'')+'</div><div class="metric-sub">'+escapeHtml(s.note||'')+'</div>'+(ig?'<a class="record-instagram" href="'+escapeHtml(ig[0])+'" target="_blank" rel="noopener">Instagram 열기 ↗</a>':'')+'<div class="record-likes"><button class="pay-chip '+(s.groomLike?'paid':'')+'" data-action="style-like" data-id="'+escapeHtml(s.id)+'" data-who="groom">'+(s.groomLike?'♥':'♡')+' 민승</button><button class="pay-chip '+(s.brideLike?'paid':'')+'" data-action="style-like" data-id="'+escapeHtml(s.id)+'" data-who="bride">'+(s.brideLike?'♥':'♡')+' 보영</button></div></div></div>';}).join('')+'</div></details>';}).join(''):'<div class="vendor-photo-empty">등록된 스타일 참고가 아직 없습니다.</div>'; }
       };
 
       function renderSectionChips(){
@@ -3064,8 +3119,8 @@
       function choosePrep(panel){prepPanel=panel;if(panel==='tasks')switchHub('tasks');else{switchHub('budget');setSubTab('budget',panel==='vendors'?'vendors':'main');}}
       function openMore(page){morePage=page;if(page==='settings'){openSyncSheet();return;}if(page==='guests'){setSubTab('schedule','guests');switchHub('schedule');}else if(page==='cue'){setSubTab('schedule','dday');switchHub('schedule');}else if(page==='records'){setSubTab('archive','style');switchHub('archive');}}
 
-      document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('[data-action]'):null;if(!a)return;var act=a.getAttribute('data-action');if(act==='choose-prep'){choosePrep(a.getAttribute('data-panel'));}else if(act==='toggle-vendor-mode'){vendorViewMode=a.getAttribute('data-mode')==='photos'?'photos':'compare';renderBudgetAndVendors();}else if(act==='open-candidate'){openCandidateDetail(a.getAttribute('data-id'));}else if(act==='open-more'){openMore(a.getAttribute('data-more'));}else if(act==='more-back'){switchHub('more');}else if(act==='more-record-tab'){morePage=a.getAttribute('data-record')==='memo'?'record-memo':'records';setSubTab('archive',a.getAttribute('data-record')==='memo'?'memo':'style');switchHub('archive');}else if(act==='open-ceremony-cue'){closeSheet();morePage='cue';setSubTab('schedule','dday');switchHub('schedule');}else if(act==='prep-vendors'){choosePrep('vendors');}else if(act==='toggle-calendar'){taskCalendarOn=!taskCalendarOn;renderTasks();}else if(act==='toggle-later-tasks'){showLaterTasks=!showLaterTasks;renderTasks();}else if(act==='toggle-unknown-budgets'){showUnknownBudgets=!showUnknownBudgets;renderBudgetAndVendors();}},true);
-      document.addEventListener('toggle',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('task-collapse'))showSlotTasks=e.target.open;},true);
+      document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('[data-action]'):null;if(!a)return;var act=a.getAttribute('data-action');if(act==='choose-prep'){choosePrep(a.getAttribute('data-panel'));}else if(act==='open-more'){openMore(a.getAttribute('data-more'));}else if(act==='more-back'){switchHub('more');}else if(act==='more-record-tab'){morePage=a.getAttribute('data-record')==='memo'?'record-memo':'records';setSubTab('archive',a.getAttribute('data-record')==='memo'?'memo':'style');switchHub('archive');}else if(act==='open-ceremony-cue'){closeSheet();morePage='cue';setSubTab('schedule','dday');switchHub('schedule');}else if(act==='prep-vendors'){choosePrep('vendors');}else if(act==='toggle-calendar'){taskCalendarOn=!taskCalendarOn;renderTasks();}else if(act==='toggle-later-tasks'){showLaterTasks=!showLaterTasks;renderTasks();}else if(act==='toggle-unknown-budgets'){showUnknownBudgets=!showUnknownBudgets;renderBudgetAndVendors();}else if(act==='guest-filter'){guestFilter=a.getAttribute('data-side')||'ALL';renderScheduleAndGuests();}},true);
+      document.addEventListener('toggle',function(e){if(!e.target||!e.target.classList)return;if(e.target.classList.contains('task-collapse'))showSlotTasks=e.target.open;if(e.target.classList.contains('vendor-group')&&e.target.open)Array.prototype.forEach.call(document.querySelectorAll('.vendor-group[open]'),function(d){if(d!==e.target)d.open=false;});},true);
       document.addEventListener('input',function(e){if(e.target&&e.target.id==='taskSearch'){taskSearchTerm=e.target.value;renderTasks();var inp=document.getElementById('taskSearch');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}}});
       function updateEnvelopeExtras(obj){remoteEnvelopeExtra={};if(obj&&typeof obj==='object')Object.keys(obj).forEach(function(k){if(k!=='updatedAt'&&k!=='actor'&&k!=='payload')remoteEnvelopeExtra[k]=obj[k];});}
       var remoteEnvelopeExtra={};
@@ -3081,13 +3136,13 @@
       switchProject=function(proj){originalSwitchProject(proj);renderSectionChips();};
 
       function renderAll() {
-        try { renderHome(); } catch (e) { console.error('renderHome:', e); }
-        try { renderTasks(); } catch (e) { console.error('renderTasks:', e); }
-        try { renderBudgetAndVendors(); } catch (e) { console.error('renderBudgetAndVendors:', e); }
-        try { renderScheduleAndGuests(); } catch (e) { console.error('renderScheduleAndGuests:', e); }
-        try { renderArchive(); } catch (e) { console.error('renderArchive:', e); }
-        try { renderJuam(); } catch (e) { console.error('renderJuam:', e); }
-        try { requestAnimationFrame(observeScrollReveals); } catch (e) {}
+        renderHome();
+        renderTasks();
+        renderBudgetAndVendors();
+        renderScheduleAndGuests();
+        renderArchive();
+        renderJuam();
+        requestAnimationFrame(observeScrollReveals);
       }
 
       /* ===================================================================== */
@@ -3308,7 +3363,7 @@
         var stOpts = ['비교중', '계약완료', '보류'].map(function (s) {
           return '<option ' + (v.status === s ? 'selected' : '') + '>' + s + '</option>';
         }).join('');
-        var vendorTypes = ['혼주 한복', '본식 스냅', '아이폰 스냅'];
+        var vendorTypes = ['본식 스냅', '아이폰 스냅', '혼주 한복', '예복', '스튜디오'];
         if (v.type && vendorTypes.indexOf(v.type) < 0) vendorTypes.push(v.type);
         var typeOpts = vendorTypes.map(function (t) { return '<option ' + (v.type === t ? 'selected' : '') + '>' + escapeHtml(t) + '</option>'; }).join('');
         openSheet(id ? '업체 정보 수정' : '비교 업체 추가',
@@ -3325,6 +3380,7 @@
             '<div class="form-group"><label class="form-label">담당자명</label><input id="v_mgr" class="form-input" value="' + escapeHtml(v.manager || '') + '" /></div>' +
             '<div class="form-group"><label class="form-label">연락처</label><input id="v_phone" type="tel" class="form-input" value="' + escapeHtml(v.phone || '') + '" /></div>' +
           '</div>' +
+          '<div class="form-group"><label class="form-label">Instagram 바로가기 URL (선택)</label><input id="v_link" type="url" class="form-input" value="' + escapeHtml(v.link || '') + '" placeholder="https://www.instagram.com/..." /></div>' +
           '<div class="form-group"><label class="form-label">포함 혜택 및 장단점 비교 메모</label>' +
           '<textarea id="v_pros" class="form-textarea" rows="3">' + escapeHtml(v.pros || '') + '</textarea></div>' +
           '<button type="button" class="btn-primary" data-action="save-vendor" data-id="' + escapeHtml(id || '') + '">저장하기</button>' +
@@ -3342,6 +3398,7 @@
           status: document.getElementById('v_status').value,
           manager: document.getElementById('v_mgr').value.trim(),
           phone: document.getElementById('v_phone').value.trim(),
+          link: document.getElementById('v_link').value.trim(),
           pros: document.getElementById('v_pros').value.trim()
         };
         if (id) {
@@ -4011,7 +4068,7 @@
         state.juamMeta = Object.assign(cloneDefault().juamMeta, payload.juamMeta || {});
         if (updatedAt) state.updatedAt = updatedAt;
         localDirty = false;
-        try { renderAll(); } catch (e) { console.warn('renderAll partial:', e); }
+        renderAll();
       }
 
       function ghGetViaApi() {
@@ -4181,6 +4238,7 @@
         });
       }
 
+
       function scheduleGitHubPush() {
         if (!GH_CAN_WRITE || !ghLoaded) return;
         localDirty = true;
@@ -4274,7 +4332,7 @@
               '③ 토큰은 주소 해시에서만 읽고 브라우저 저장소에 남기지 않습니다. 이 링크를 아는 사람은 저장소에 쓸 수 있으니 공유하지 마세요.<br/>' +
               '저장 위치: <code>' + escapeHtml(repoLabel) + '</code>' +
             '</div>' +
-          '</details>'
+          '</details>' 
         );
 
         var restoreInput = document.getElementById('jsonRestore');
@@ -4639,11 +4697,11 @@
         hideDoneEl.addEventListener('change', renderTasks);
       }
 
-      try { updateCountdown(); } catch (e) {}
-      setInterval(function () { try { updateCountdown(); } catch (e) {} }, 60000);
-      try { renderAll(); } catch (e) {}
-      try { normalizePlusActions(document); } catch (e) {}
-      try { renderSectionChips(); } catch (e) {}
+      updateCountdown();
+      setInterval(updateCountdown, 60000);
+      renderAll();
+      normalizePlusActions(document);
+      renderSectionChips();
       startGitHubSync();
     })();
   </script>
