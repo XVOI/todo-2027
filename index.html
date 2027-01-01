@@ -4081,7 +4081,7 @@
             return true;
           }
           if (r.sha) ghSha = r.sha;
-          if (!silent || remoteTime > localTime) {
+          if (!silent || !ghLastSyncedJSON || remoteTime > localTime) {
             applyRemoteState(env.payload);
             ghLastSyncedJSON = JSON.stringify(state);
             if (silent) showToast('다른 기기의 최신 내용을 불러왔습니다');
@@ -4109,6 +4109,7 @@
       }
 
       function pushToGitHub(silent, isRetry) {
+        if (!ghLoaded && !isRetry) return Promise.resolve(false);
         if (!GH_CAN_WRITE) return Promise.resolve(false);
         if (!ghLoaded) {
           showToast('GitHub 연결을 확인한 뒤 저장할 수 있습니다');
@@ -4116,7 +4117,7 @@
         }
         var now = Date.now();
         state.updatedAt = now;
-        var envelope = Object.assign({}, remoteEnvelopeExtra || {}, { updatedAt: now, actor: currentActor, payload: state });
+        var envelope = Object.assign({}, remoteEnvelopeExtra || {}, { updatedAt: 0, actor: currentActor, payload: state });
         var body = {
           message: 'todo2027 update · ' + currentActor + ' · ' + new Date(now).toISOString(),
           content: b64EncodeUtf8(JSON.stringify(envelope)),
