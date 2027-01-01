@@ -4011,7 +4011,7 @@
         state.juamMeta = Object.assign(cloneDefault().juamMeta, payload.juamMeta || {});
         if (updatedAt) state.updatedAt = updatedAt;
         localDirty = false;
-        renderAll();
+        try { renderAll(); } catch (e) { console.warn('renderAll partial:', e); }
       }
 
       function ghGetViaApi() {
