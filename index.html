@@ -1420,6 +1420,122 @@
     .vendor-group.studio-group summary { color: var(--text-secondary); }
     .vendor-reference-thumb { display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 10px; margin: 6px 0; }
     @media (max-width: 360px) { .vendor-row { grid-template-columns: minmax(0,1fr) 32px; gap: 4px; } .vendor-item summary { gap: 5px; } .vendor-name { font-size: 12px; } .vendor-price { font-size: 11px; } .vendor-state { font-size: 9px; } .vendor-instagram { width: 30px; height: 30px; } }
+
+    /* Editorial pass: cream/ink/mint/red, quieter meta, ruled spacing */
+    :root {
+      --bg: #F4F1EA;
+      --bg-subtle: #EAE4D8;
+      --card-solid: #FFFEFA;
+      --hairline: rgba(17, 17, 17, 0.08);
+      --hairline-strong: rgba(17, 17, 17, 0.14);
+      --text-primary: #111111;
+      --text-secondary: #5C5A54;
+      --text-tertiary: #98938A;
+      --signal: #FF5A3C;
+      --signal-soft: rgba(255, 90, 60, 0.10);
+      --mint: #A7C9B9;
+      --mint-soft: rgba(167, 201, 185, 0.28);
+      --ok-soft: rgba(167, 201, 185, 0.30);
+      --warn-ink: #FF5A3C;
+      --warn-soft: rgba(255, 90, 60, 0.10);
+      --groom-ink: #111111;
+      --groom-bg: transparent;
+      --bride-ink: #FF5A3C;
+      --bride-bg: transparent;
+      --both-ink: #5C5A54;
+      --both-bg: transparent;
+    }
+    html, body { background: var(--bg); }
+    .topbar { background: rgba(244, 241, 234, 0.82); }
+    .topbar.scrolled { background: rgba(255, 254, 250, 0.90); box-shadow: none; }
+    .app-shell { padding-left: 18px; padding-right: 18px; }
+    .project-switcher, .actor-toggle { background: rgba(17, 17, 17, 0.055); padding: 3px; }
+    .proj-btn.active, .actor-btn.active.groom, .actor-btn.active.bride {
+      background: #FFFEFA; box-shadow: 0 1px 3px rgba(17,17,17,0.08);
+    }
+    .actor-btn.active.groom { color: var(--text-primary); }
+    .actor-btn.active.bride { color: var(--signal); }
+    .sync-pill { background: transparent; padding: 0 4px; color: var(--text-tertiary); font-size: 10.5px; }
+    .sync-pill.live .sync-dot { background: var(--mint); box-shadow: 0 0 0 3px var(--mint-soft); }
+
+    /* Prep list: title first, choice as a quiet second line, meta as text */
+    .item-list { gap: 8px; }
+    .item-row {
+      background: var(--card-solid);
+      border: 0.5px solid var(--hairline);
+      border-radius: 16px;
+      padding: 16px 18px;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .item-row.urgent { box-shadow: inset 3px 0 0 var(--signal); }
+    .check-hit { width: 28px; height: 28px; margin: 0; }
+    .check-circle { width: 22px; height: 22px; border: 1.5px solid rgba(17,17,17,0.28); background: transparent; }
+    .check-circle.checked, .check-circle.checked-juam { background: var(--text-primary); border-color: var(--text-primary); color: #FFFEFA; }
+    .item-title { font-size: 16px; font-weight: 720; line-height: 1.35; margin-bottom: 0; }
+    .item-title .task-choice {
+      display: block; margin-top: 3px;
+      font-size: 13px; font-weight: 560; line-height: 1.45;
+      color: var(--text-secondary); letter-spacing: -0.01em;
+    }
+    .item-title .task-choice.is-empty { color: var(--text-tertiary); font-weight: 520; }
+    .item-meta { margin-top: 9px; gap: 0 7px; font-size: 12px; color: var(--text-tertiary); }
+    .item-meta .badge {
+      background: transparent; border: 0; padding: 0;
+      font-size: 12px; font-weight: 560; color: var(--text-tertiary);
+    }
+    .item-meta .badge + .badge::before { content: "·"; margin-right: 7px; color: rgba(17,17,17,0.28); }
+    .item-meta .badge-groom, .item-meta .badge-both { color: var(--text-secondary); font-weight: 650; }
+    .item-meta .badge-bride { color: var(--signal); font-weight: 650; }
+    .item-meta .badge.tabular { margin-left: auto; color: var(--text-secondary); font-weight: 650; }
+    .item-meta .badge.tabular::before { content: none; }
+    .item-row.urgent .item-meta .badge.tabular { color: var(--signal); font-weight: 780; }
+    .item-meta .badge-high { color: var(--signal); font-weight: 750; }
+    .item-meta .badge-warn { color: var(--signal); font-weight: 750; }
+    .row-chevron { color: rgba(17,17,17,0.30); align-self: flex-start; margin-top: 2px; }
+    .section-chip { background: transparent; border-color: var(--hairline-strong); }
+    .section-chip.active { background: var(--text-primary); border-color: var(--text-primary); color: #FFFEFA; }
+    .section-chip.back { color: var(--text-primary); background: transparent; }
+    .task-search, .calendar-toggle { background: var(--card-solid); border-color: var(--hairline); }
+    .calendar-toggle { color: var(--text-primary); }
+    .calendar-toggle.active { background: var(--text-primary); color: #FFFEFA; }
+
+    /* Bottom dock: ink active state instead of blue balloon */
+    .bottom-dock {
+      background: rgba(255, 254, 250, 0.92);
+      border: 0.5px solid var(--hairline-strong);
+      border-radius: 22px; padding: 5px; gap: 4px;
+      box-shadow: 0 10px 30px rgba(17,17,17,0.08);
+    }
+    .dock-btn { border-radius: 17px; min-height: 52px; color: var(--text-tertiary); }
+    .dock-btn.active, .dock-btn.juam-item.active { background: var(--text-primary); color: #FFFEFA; }
+
+    /* More: explained rows, tinted icons, settings demoted, date fills the void */
+    #view-more .sec-head { margin: 14px 2px 16px; }
+    #view-more .sec-title { font-size: 24px; font-weight: 800; letter-spacing: -0.04em; }
+    .more-menu { background: var(--card-solid); border: 0.5px solid var(--hairline); border-radius: 18px; }
+    .more-entry { min-height: 74px; padding: 15px 18px; gap: 14px; background: transparent; }
+    .more-entry b { font-size: 15.5px; font-weight: 720; }
+    .more-entry small { display: block; margin-top: 2px; font-size: 12px; font-weight: 520; color: var(--text-tertiary); }
+    .more-icon { width: 40px; height: 40px; border-radius: 13px; color: var(--text-primary); background: var(--mint-soft); }
+    .more-entry:nth-child(2) .more-icon { background: rgba(244, 241, 234, 0.9); border: 0.5px solid var(--hairline); }
+    .more-entry:nth-child(3) .more-icon { background: var(--signal-soft); }
+    .more-entry[data-more="settings"] { border-top: 0.5px solid var(--hairline-strong); }
+    .more-entry[data-more="settings"] b { font-size: 14px; font-weight: 620; color: var(--text-secondary); }
+    .more-entry[data-more="settings"] .more-icon { width: 34px; height: 34px; margin: 0 3px; background: transparent; color: var(--text-tertiary); }
+    .more-date {
+      margin-top: 34px; text-align: right;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(64px, 19vw, 92px); font-weight: 800; line-height: 1;
+      letter-spacing: -0.045em; color: rgba(17,17,17,0.10);
+      font-variant-numeric: tabular-nums; user-select: none;
+    }
+    .more-date span { color: var(--signal); opacity: 0.55; }
+    @media (max-width: 374px) {
+      .app-shell { padding-left: 16px; padding-right: 16px; }
+      .item-row { padding: 15px 16px; }
+      .sync-pill { font-size: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -1688,11 +1804,12 @@
     <section id="view-more" class="tab-view hidden">
       <div class="sec-head"><h2 class="sec-title">더보기</h2></div>
       <div class="more-menu">
-        <button class="more-entry" data-action="open-more" data-more="guests"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.5a3.2 3.2 0 0 1 0 6.2M17 15h.5a3.5 3.5 0 0 1 3.5 3.5V20"/></svg></span><span><b>하객 명단</b></span><span class="row-chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></button>
-        <button class="more-entry" data-action="open-more" data-more="records"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5Z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/></svg></span><span><b>기록</b></span><span class="row-chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></button>
-        <button class="more-entry" data-action="open-more" data-more="cue"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span><b>본식 큐시트</b></span><span class="row-chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></button>
-        <button class="more-entry" data-action="open-more" data-more="settings"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 1-.9 1.6-1.5-.5a8 8 0 0 1-1.5.9l-.3 1.6h-1.9l-.3-1.6a8 8 0 0 1-1.5-.9l-1.5.5-.9-1.6 1.2-1a7 7 0 0 1 0-1.8l-1.2-1 .9-1.6 1.5.5a8 8 0 0 1 1.5-.9l.3-1.6h1.9l.3 1.6a8 8 0 0 1 1.5.9l1.5-.5.9 1.6-1.2 1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1)"/></svg></span><span><b>동기화 · 설정</b></span><span class="row-chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></button>
+        <button class="more-entry" data-action="open-more" data-more="guests"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.5a3.2 3.2 0 0 1 0 6.2M17 15h.5a3.5 3.5 0 0 1 3.5 3.5V20"/></svg></span><span><b>하객 명단</b><small>초대 인원 정리</small></span><span class="row-chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></button>
+        <button class="more-entry" data-action="open-more" data-more="records"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5Z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/></svg></span><span><b>기록</b><small>스타일 · 결정 로그</small></span><span class="row-chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></button>
+        <button class="more-entry" data-action="open-more" data-more="cue"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span><b>본식 큐시트</b><small>당일 진행 순서</small></span><span class="row-chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></button>
+        <button class="more-entry" data-action="open-more" data-more="settings"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 1-.9 1.6-1.5-.5a8 8 0 0 1-1.5.9l-.3 1.6h-1.9l-.3-1.6a8 8 0 0 1-1.5-.9l-1.5.5-.9-1.6 1.2-1a7 7 0 0 1 0-1.8l-1.2-1 .9-1.6 1.5.5a8 8 0 0 1 1.5-.9l.3-1.6h1.9l.3 1.6a8 8 0 0 1 1.5.9l1.5-.5.9 1.6-1.2 1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1)"/></svg></span><span><b>동기화 · 설정</b><small>GitHub 연결 상태</small></span><span class="row-chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></button>
       </div>
+      <div class="more-date" aria-hidden="true">07<span>.</span>31</div>
     </section>
 
     <!-- ===================================================================== -->
@@ -2967,7 +3084,7 @@
         if(document.getElementById('hideDoneToggle').checked) all=all.filter(function(t){return !t.done;});
         if(q) all=all.filter(function(t){return [t.title,t.choice,t.cat,t.owner,t.memo,t.due].join(' ').toLocaleLowerCase().includes(q);});
         var slot=all.filter(function(t){return !!t.isSlot;}); var regular=all.filter(function(t){return !t.isSlot;});
-        function row(t){ var d=formatDdayText(t.due); var overdue=d&&d.indexOf('D+')===0; return '<div class="item-row '+(t.done?'done':'')+'" data-action="open-task" data-id="'+escapeHtml(t.id)+'"><button type="button" class="check-hit" data-action="toggle-task" data-id="'+escapeHtml(t.id)+'"><span class="check-circle '+(t.done?'checked':'')+'">'+(t.done?ICON.check:'')+'</span></button><div class="item-body"><div class="item-title">'+escapeHtml(t.title)+((t.isSlot||t.choice)?' <span style="color:var(--text-tertiary)">·</span> <span style="color:var(--apple-blue)">'+escapeHtml(t.choice||'선택 예정')+'</span>':'')+'</div><div class="item-meta"><span class="badge '+ownerBadgeClass(t.owner)+'">'+escapeHtml(t.owner)+'</span><span class="badge badge-cat">'+escapeHtml(t.cat)+'</span>'+(t.priority==='높음'?'<span class="badge badge-high">우선</span>':'')+(t.due?'<span class="badge '+(overdue?'badge-warn':'badge-cat')+' tabular">'+escapeHtml(t.due)+(d?' · '+d:'')+'</span>':'')+'</div></div><span class="row-chevron">'+ICON.chevron+'</span></div>'; }
+        function row(t){ var d=formatDdayText(t.due); var overdue=d&&d.indexOf('D+')===0; var urgent=!t.done&&d&&d.indexOf('D-')===0&&parseInt(d.slice(2),10)<=30; return '<div class="item-row '+(t.done?'done ':'')+(urgent?'urgent':'')+'" data-action="open-task" data-id="'+escapeHtml(t.id)+'"><button type="button" class="check-hit" data-action="toggle-task" data-id="'+escapeHtml(t.id)+'"><span class="check-circle '+(t.done?'checked':'')+'">'+(t.done?ICON.check:'')+'</span></button><div class="item-body"><div class="item-title">'+escapeHtml(t.title)+((t.isSlot||t.choice)?'<span class="task-choice'+(t.choice?'':' is-empty')+'">'+escapeHtml(t.choice||'선택 예정')+'</span>':'')+'</div><div class="item-meta"><span class="badge '+ownerBadgeClass(t.owner)+'">'+escapeHtml(t.owner)+'</span><span class="badge badge-cat">'+escapeHtml(t.cat)+'</span>'+(t.priority==='높음'?'<span class="badge badge-high">우선</span>':'')+(t.due?'<span class="badge '+(overdue?'badge-warn':'badge-cat')+' tabular">'+escapeHtml(t.due)+(d?' · '+d:'')+'</span>':'')+'</div></div><span class="row-chevron">'+ICON.chevron+'</span></div>'; }
         var shown=showLaterTasks?regular:regular.slice(0,6); var html=shown.map(row).join('');
         if(regular.length>6) html+='<button class="budget-toggle" data-action="toggle-later-tasks">'+(showLaterTasks?'접기':'이후 '+(regular.length-6)+'개 보기')+'</button>';
         if(slot.length) html+='<details class="task-collapse" '+(showSlotTasks?'open':'')+'><summary>체크시트 항목 '+slot.length+'개</summary>'+slot.map(row).join('')+'</details>';
