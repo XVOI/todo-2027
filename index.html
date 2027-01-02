@@ -1627,6 +1627,9 @@
     .section-chip.back .back-chevron { width: 18px; height: 18px; }
     .section-chip:not(.back) { flex: 0 0 auto; background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 999px; }
     .section-chip.active:not(.back) { background: var(--text-primary); color: #FFFFFF; border-color: var(--text-primary); box-shadow: none; }
+    /* Vendor sort: small combo, same quiet style as the task category select */
+    .vendor-sort-row { display: flex; justify-content: flex-end; margin: -4px 2px 10px; }
+    .vendor-sort-select { height: 36px; max-width: 132px; padding: 0 30px 0 12px; border-radius: 12px; font-size: 13px; }
     @media (max-width: 374px) {
       .app-shell { padding-left: 14px; padding-right: 14px; }
       .item-row { padding: 13px 14px; }
@@ -1790,6 +1793,7 @@
           <h2 class="sec-title">업체 견적 비교 카드</h2>
           <button type="button" class="btn-add" data-action="open-vendor">+ 업체 등록</button>
         </div>
+        <div class="vendor-sort-row"><select id="vendorSortSelect" class="task-cat-select vendor-sort-select" aria-label="업체 정렬"><option value="default">기본순</option><option value="price-asc">가격 낮은순</option><option value="price-desc">가격 높은순</option><option value="name">이름순</option></select></div>
         <div id="vendorSnapContainer" class="snap-carousel"></div>
       </div>
       <div id="sub-budget-main" class="hidden">
@@ -3251,23 +3255,47 @@
         var url=vendorSocialUrl({pros:x.note||'',link:x.link||''});
         return '<div class="vendor-row"><details class="vendor-item"><summary><span class="vendor-name">'+escapeHtml(x.title||'스타일 참고')+'</span><span class="vendor-state">'+escapeHtml(x.cat||'참고')+'</span><span class="vendor-price">참고</span></summary><div class="vendor-detail">'+(x.img?'<img class="vendor-reference-thumb" src="'+escapeHtml(x.img)+'" alt="">':'')+(x.note?'<p>'+escapeHtml(x.note)+'</p>':'')+'<button type="button" class="candidate-next" data-action="open-style" data-id="'+escapeHtml(x.id||'')+'">참고 정보 '+ICON.chevron+'</button></div></details>'+(url?'<a class="vendor-instagram" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeHtml(x.title||'스타일')+' Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.1" cy="6.9" r="0.9" fill="currentColor" stroke="none"/></svg></a>':'<span class="vendor-instagram missing" aria-hidden="true"></span>')+'</div>';
       }
+      var vendorSortMode='default';
+      try{var savedVendorSort=localStorage.getItem('todo2027-vendor-sort');if(['default','price-asc','price-desc','name'].indexOf(savedVendorSort)>=0)vendorSortMode=savedVendorSort;}catch(e){}
+      function sortVendors(list){
+        if(vendorSortMode==='default')return list;
+        return list.slice().sort(function(a,b){
+          if(vendorSortMode==='name')return String(a.name||'').localeCompare(String(b.name||''),'ko');
+          var qa=Number(a.quote)||0,qb=Number(b.quote)||0;
+          if(qa<=0&&qb<=0)return 0;
+          if(qa<=0)return 1;
+          if(qb<=0)return -1;
+          return vendorSortMode==='price-asc'?qa-qb:qb-qa;
+        });
+      }
+      document.addEventListener('change',function(e){
+        if(e.target&&e.target.id==='vendorSortSelect'){
+          vendorSortMode=e.target.value;
+          try{localStorage.setItem('todo2027-vendor-sort',vendorSortMode);}catch(err){}
+          renderBudgetAndVendors();
+        }
+      });
       var originalRenderBudgetAndVendors=renderBudgetAndVendors;
       renderBudgetAndVendors=function(){
         originalRenderBudgetAndVendors();
+        var sortSelect=document.getElementById('vendorSortSelect');
+        if(sortSelect&&sortSelect.value!==vendorSortMode)sortSelect.value=vendorSortMode;
         var box=document.getElementById('vendorSnapContainer');
         if(!box)return;
+        var openGroups={};
+        Array.prototype.forEach.call(box.querySelectorAll('details.vendor-group[open]'),function(d){openGroups[d.getAttribute('data-vendor-group')]=true;});
         var vendors=Array.isArray(state.vendors)?state.vendors:[];
         var styles=Array.isArray(state.styles)?state.styles:[];
         function section(key,label,list,renderer,extraClass){
           var content=list.length?list.map(renderer).join(''):'<div class="vendor-group-empty">등록된 항목이 없습니다'+(key==='formalwear'?' · 업체를 만들지 않고 빈 상태로 표시합니다':'')+'</div>';
           return '<details class="vendor-group '+(extraClass||'')+'" data-vendor-group="'+key+'"><summary><span class="vg-title">'+label+'</span><span class="vg-count">'+list.length+(key==='style-ref'?'개 참고':'개')+'</span><span class="vendor-toggle-icon">'+ICON.chevron+'</span></summary><div class="vendor-group-content">'+content+'</div></details>';
         }
-        var snap=vendors.filter(function(v){return coreVendorGroup(v.type)==='wedding-snap';});
-        var iphone=vendors.filter(function(v){return coreVendorGroup(v.type)==='iphone-snap';});
-        var hanbok=vendors.filter(function(v){return coreVendorGroup(v.type)==='hanbok';});
-        var formal=vendors.filter(function(v){return coreVendorGroup(v.type)==='formalwear';});
-        var studios=vendors.filter(function(v){return coreVendorGroup(v.type)==='studio';});
-        var other=vendors.filter(function(v){return ['wedding-snap','iphone-snap','hanbok','formalwear','studio'].indexOf(coreVendorGroup(v.type))<0;});
+        var snap=sortVendors(vendors.filter(function(v){return coreVendorGroup(v.type)==='wedding-snap';}));
+        var iphone=sortVendors(vendors.filter(function(v){return coreVendorGroup(v.type)==='iphone-snap';}));
+        var hanbok=sortVendors(vendors.filter(function(v){return coreVendorGroup(v.type)==='hanbok';}));
+        var formal=sortVendors(vendors.filter(function(v){return coreVendorGroup(v.type)==='formalwear';}));
+        var studios=sortVendors(vendors.filter(function(v){return coreVendorGroup(v.type)==='studio';}));
+        var other=sortVendors(vendors.filter(function(v){return ['wedding-snap','iphone-snap','hanbok','formalwear','studio'].indexOf(coreVendorGroup(v.type))<0;}));
         var refs=styles.slice();
         var referenceCount=refs.length;
         var firstFour=[
@@ -3282,6 +3310,7 @@
         if(other.length)tail+=section('other','기타 업체',other,vendorRow,'');
         box.className='vendor-list';
         box.innerHTML=firstFour.join('')+tail;
+        Array.prototype.forEach.call(box.querySelectorAll('details.vendor-group'),function(d){if(openGroups[d.getAttribute('data-vendor-group')])d.open=true;});
         normalizePlusActions(box);
       };
 
