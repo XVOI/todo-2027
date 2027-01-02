@@ -1396,7 +1396,7 @@
     }
     .dday-badge::before { display: none !important; content: none !important; }
     .venue-chip { display: none !important; }
-    #view-budget > .segmented, .vendor-mode-toggle { display: none !important; }
+    .vendor-mode-toggle { display: none !important; }
     .vendor-list { display: grid; gap: 8px; }
     .vendor-group { margin: 0; border-radius: 14px; }
     .vendor-group summary { min-height: 50px; padding: 12px 14px; }
@@ -1780,6 +1780,11 @@
     <!-- HUB 3: WEDDING BUDGET & VENDORS                                       -->
     <!-- ===================================================================== -->
     <section id="view-budget" class="tab-view hidden">
+      <div class="segmented">
+        <button type="button" id="seg-budget-vendors" class="seg-btn active" data-action="sub-tab" data-group="budget" data-sub="vendors">업체</button>
+        <button type="button" id="seg-budget-main" class="seg-btn" data-action="sub-tab" data-group="budget" data-sub="main">예산</button>
+      </div>
+
       <div id="sub-budget-vendors">
         <div class="sec-head">
           <h2 class="sec-title">업체 견적 비교 카드</h2>
@@ -1787,10 +1792,10 @@
         </div>
         <div id="vendorSnapContainer" class="snap-carousel"></div>
       </div>
-      <div class="sec-head" style="margin-top:22px;">
-        <h2 class="sec-title">예산</h2>
-      </div>
-      <div id="sub-budget-main">
+      <div id="sub-budget-main" class="hidden">
+        <div class="sec-head">
+          <h2 class="sec-title">예산</h2>
+        </div>
         <div class="surface">
           <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
             <span style="font-size:13px; font-weight:600; color:var(--text-secondary);">웨딩 확정 지출 / 배정 예산</span>
@@ -4632,6 +4637,7 @@
             break;
           case 'go-budget':
             switchHub('vendors');
+            setSubTab('budget', 'main');
             break;
           case 'go-guests':
             switchHub('schedule');
