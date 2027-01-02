@@ -1766,11 +1766,10 @@
       <div class="task-control-row" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding:0 4px; gap:8px;">
         <label style="font-size:13px; color:var(--text-secondary); display:flex; align-items:center; gap:6px;">
           <input type="checkbox" id="hideDoneToggle" style="width:17px; height:17px; accent-color:#191F28;" />
-          미완료만 보기
+          미완료
         </label>
         <div style="display:flex; align-items:center; gap:8px;">
           <button type="button" id="taskSortBtn" class="filter-pill" style="padding:5px 10px; font-size:11.5px;" data-action="toggle-task-sort">정렬: 마감일순</button>
-          <span id="taskCountLabel" style="font-size:12px; color:var(--text-tertiary);" class="tabular">0개 항목</span>
         </div>
       </div>
 
@@ -2722,7 +2721,6 @@
         }
         if (hideDone) list = list.filter(function (t) { return !t.done; });
 
-        document.getElementById('taskCountLabel').textContent = list.length + '개 항목';
 
         document.getElementById('taskListContainer').innerHTML = list.map(function (t) {
           var showSlotColon = Boolean(t.isSlot) || Boolean(t.choice);
@@ -3185,7 +3183,6 @@
         if(slot.length) html+='<details class="task-collapse" '+(showSlotTasks?'open':'')+'><summary>체크시트 항목 '+slot.length+'개</summary>'+slot.map(row).join('')+'</details>';
         if(!regular.length&&!slot.length) html='<div class="surface" style="text-align:center;color:var(--text-secondary)">검색 조건에 맞는 항목이 없습니다.</div>';
         container.innerHTML=html;
-        var count=document.getElementById('taskCountLabel'); if(count)count.textContent=(regular.length+slot.length)+'개 항목';
         var cal=document.getElementById('taskCalendarView'); if(cal)cal.classList.toggle('hidden',!taskCalendarOn);
         container.classList.toggle('hidden',taskCalendarOn);
         var calBtn=document.querySelector('.calendar-toggle'); if(calBtn)calBtn.classList.toggle('active',taskCalendarOn);
