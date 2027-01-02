@@ -1257,7 +1257,7 @@
     .section-chips{max-width:680px;margin:0 auto 14px;display:flex;gap:8px;overflow:auto;scrollbar-width:none;padding:2px 0 6px}
     .section-chips.hidden{display:none!important}.section-chip{border:1px solid var(--hairline);border-radius:999px;background:#fff;color:var(--text-secondary);padding:8px 15px;font-size:13px;font-weight:650;white-space:nowrap}
     .section-chip.active{background:var(--text-primary);color:#fff;border-color:var(--text-primary)}.section-chip.back{color:var(--apple-blue);background:#fff}
-    .bottom-dock-wrap{position:fixed!important;bottom:0!important;padding-bottom:var(--safe-bottom);}.bottom-dock{grid-template-columns:repeat(3,1fr)!important;max-width:520px;}
+    .bottom-dock-wrap{position:fixed!important;bottom:0!important;padding-bottom:var(--safe-bottom);}.bottom-dock{max-width:520px;}#weddingDock{grid-template-columns:repeat(4,1fr)!important;}#juamDock{grid-template-columns:repeat(3,1fr)!important;}
     .home-spend-gauge{height:5px;margin:10px 0 6px}.home-spend-gauge .progress-bar-fill{background:var(--apple-blue)}
     #roleBreakdown,.juam-bridge-card{display:none!important}
     #view-home .surface:has(#roleBreakdown){display:none!important}
@@ -1621,6 +1621,12 @@
       width: 36px; height: 36px; flex: 0 0 36px; border-radius: 11px;
     }
     .more-icon svg { width: 19px; height: 19px; }
+    /* Back button: plain text, no segment track */
+    .section-chips { background: transparent; padding: 0; gap: 8px; align-items: center; }
+    .section-chip.back { flex: 0 0 auto; background: transparent; border: 0; box-shadow: none; padding: 6px 2px; display: inline-flex; align-items: center; gap: 1px; font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .section-chip.back .back-chevron { width: 18px; height: 18px; }
+    .section-chip:not(.back) { flex: 0 0 auto; background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 999px; }
+    .section-chip.active:not(.back) { background: var(--text-primary); color: #FFFFFF; border-color: var(--text-primary); box-shadow: none; }
     @media (max-width: 374px) {
       .app-shell { padding-left: 14px; padding-right: 14px; }
       .item-row { padding: 13px 14px; }
@@ -1749,8 +1755,8 @@
 
       <div class="segmented" id="taskRoleSeg">
         <button type="button" class="seg-btn active" data-action="task-role" data-role="ALL">전체</button>
-        <button type="button" class="seg-btn" data-action="task-role" data-role="민승">민승 담당</button>
-        <button type="button" class="seg-btn" data-action="task-role" data-role="보영">보영 담당</button>
+        <button type="button" class="seg-btn" data-action="task-role" data-role="민승">민승</button>
+        <button type="button" class="seg-btn" data-action="task-role" data-role="보영">보영</button>
         <button type="button" class="seg-btn" data-action="task-role" data-role="공동">공동</button>
       </div>
 
@@ -1775,11 +1781,16 @@
     <!-- HUB 3: WEDDING BUDGET & VENDORS                                       -->
     <!-- ===================================================================== -->
     <section id="view-budget" class="tab-view hidden">
-      <div class="segmented">
-        <button type="button" id="seg-budget-main" class="seg-btn active" data-action="sub-tab" data-group="budget" data-sub="main">예산 · 세부합산</button>
-        <button type="button" id="seg-budget-vendors" class="seg-btn" data-action="sub-tab" data-group="budget" data-sub="vendors">업체 비교 · 계약</button>
+      <div id="sub-budget-vendors">
+        <div class="sec-head">
+          <h2 class="sec-title">업체 견적 비교 카드</h2>
+          <button type="button" class="btn-add" data-action="open-vendor">+ 업체 등록</button>
+        </div>
+        <div id="vendorSnapContainer" class="snap-carousel"></div>
       </div>
-
+      <div class="sec-head" style="margin-top:22px;">
+        <h2 class="sec-title">예산</h2>
+      </div>
       <div id="sub-budget-main">
         <div class="surface">
           <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
@@ -1796,13 +1807,6 @@
         <div id="budgetListContainer" class="item-list"></div>
       </div>
 
-      <div id="sub-budget-vendors" class="hidden">
-        <div class="sec-head">
-          <h2 class="sec-title">업체 견적 비교 카드</h2>
-          <button type="button" class="btn-add" data-action="open-vendor">+ 업체 등록</button>
-        </div>
-        <div id="vendorSnapContainer" class="snap-carousel"></div>
-      </div>
     </section>
 
     <!-- ===================================================================== -->
@@ -2001,7 +2005,8 @@
   <nav class="bottom-dock-wrap" aria-label="하단 주 메뉴">
     <div id="weddingDock" class="bottom-dock">
       <button type="button" class="dock-btn active" data-action="switch-hub" data-hub="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-6v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z"/></svg><span>홈</span></button>
-      <button type="button" class="dock-btn" data-action="switch-hub" data-hub="prep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.7-5.1"/></svg><span>준비</span></button>
+      <button type="button" class="dock-btn" data-action="switch-hub" data-hub="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.7-5.1"/></svg><span>할일</span></button>
+      <button type="button" class="dock-btn" data-action="switch-hub" data-hub="vendors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 10.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9.5"/><path d="M3.5 6.5 5 3h14l1.5 3.5a2.8 2.8 0 0 1-5.5 1 2.8 2.8 0 0 1-5.5 0 2.8 2.8 0 0 1-5.5-1z"/></svg><span>업체</span></button>
       <button type="button" class="dock-btn" data-action="switch-hub" data-hub="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>더보기</span></button>
     </div>
     <div id="juamDock" class="bottom-dock juam-dock hidden">
@@ -3302,11 +3307,6 @@
         if(!el)return;
         var isJuam=currentHub==='juam';
         if(isJuam){el.classList.add('hidden');return;}
-        if(currentHub==='tasks'||currentHub==='budget'){
-          el.classList.remove('hidden');
-          el.innerHTML=['tasks','vendors','budget'].map(function(k){var label={tasks:'할 일',vendors:'업체',budget:'예산'}[k];return '<button class="section-chip '+(prepPanel===k?'active':'')+'" data-action="choose-prep" data-panel="'+k+'">'+label+'</button>';}).join('');
-          normalizePlusActions(el);return;
-        }
         if(document.body.classList.contains('more-subview')){
           el.classList.remove('hidden');
           el.innerHTML='<button class="section-chip back" data-action="more-back"><svg class="back-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>더보기</button>'+(morePage==='records'||morePage==='record-memo'?'<button class="section-chip '+(morePage==='records'?'active':'')+'" data-action="more-record-tab" data-record="style">스타일</button><button class="section-chip '+(morePage==='record-memo'?'active':'')+'" data-action="more-record-tab" data-record="memo">결정 로그</button>':'');
@@ -3317,13 +3317,14 @@
       function switchHub(hub){
         if(hub==='juam'){switchProject('juam');return;}
         document.body.classList.remove('more-subview','more-guests','more-cue','more-record-style','more-record-memo');
-        if(hub==='prep'){if(['tasks','vendors','budget'].indexOf(prepPanel)<0)prepPanel='tasks';hub=prepPanel==='tasks'?'tasks':'budget';if(hub==='budget')setSubTab('budget',prepPanel==='vendors'?'vendors':'main');}
-        if(['home','tasks','budget','more','schedule','archive'].indexOf(hub)<0){prepPanel='tasks';hub='tasks';}
+        if(hub==='prep')hub='tasks';
+        if(hub==='budget')hub='vendors';
+        if(['home','tasks','vendors','more','schedule','archive'].indexOf(hub)<0){hub='tasks';}
         if(hub==='more'){currentHub='more';lastWeddingHub='more';document.querySelectorAll('.tab-view').forEach(function(v){v.classList.add('hidden');});document.getElementById('view-more').classList.remove('hidden');document.getElementById('weddingDock').classList.remove('hidden');document.getElementById('juamDock').classList.add('hidden');document.getElementById('projWeddingBtn').classList.add('active');document.getElementById('projJuamBtn').classList.remove('active');document.querySelectorAll('#weddingDock .dock-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-hub')==='more');});renderSectionChips();window.scrollTo({top:0,behavior:'smooth'});return;}
         if(hub==='schedule'||hub==='archive'){currentHub=hub;lastWeddingHub='more';document.querySelectorAll('.tab-view').forEach(function(v){v.classList.add('hidden');});document.getElementById('view-'+hub).classList.remove('hidden');document.body.classList.add('more-subview',hub==='schedule'?(morePage==='cue'?'more-cue':'more-guests'):(morePage==='record-memo'?'more-record-memo':'more-record-style'));document.getElementById('weddingDock').classList.remove('hidden');document.getElementById('juamDock').classList.add('hidden');document.querySelectorAll('#weddingDock .dock-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-hub')==='more');});renderSectionChips();window.scrollTo({top:0,behavior:'smooth'});return;}
-        currentHub=hub;lastWeddingHub=hub==='home'?'home':'prep';document.getElementById('projWeddingBtn').classList.add('active');document.getElementById('projJuamBtn').classList.remove('active');document.getElementById('weddingDock').classList.remove('hidden');document.getElementById('juamDock').classList.add('hidden');document.querySelectorAll('.tab-view').forEach(function(v){v.classList.add('hidden');});var target=document.getElementById('view-'+hub);if(target)target.classList.remove('hidden');document.querySelectorAll('#weddingDock .dock-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-hub')===(hub==='home'?'home':'prep'));});renderSectionChips();window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(observeScrollReveals);
+        currentHub=hub==='vendors'?'budget':hub;lastWeddingHub=hub;document.getElementById('projWeddingBtn').classList.add('active');document.getElementById('projJuamBtn').classList.remove('active');document.getElementById('weddingDock').classList.remove('hidden');document.getElementById('juamDock').classList.add('hidden');document.querySelectorAll('.tab-view').forEach(function(v){v.classList.add('hidden');});var target=document.getElementById('view-'+(hub==='vendors'?'budget':hub));if(target)target.classList.remove('hidden');document.querySelectorAll('#weddingDock .dock-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-hub')===hub);});renderSectionChips();window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(observeScrollReveals);
       }
-      function choosePrep(panel){prepPanel=panel;if(panel==='tasks')switchHub('tasks');else{switchHub('budget');setSubTab('budget',panel==='vendors'?'vendors':'main');}}
+      function choosePrep(panel){prepPanel=panel;if(panel==='tasks')switchHub('tasks');else switchHub('vendors');}
       function openMore(page){morePage=page;if(page==='settings'){openSyncSheet();return;}if(page==='guests'){setSubTab('schedule','guests');switchHub('schedule');}else if(page==='cue'){setSubTab('schedule','dday');switchHub('schedule');}else if(page==='records'){setSubTab('archive','style');switchHub('archive');}}
 
       document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('[data-action]'):null;if(!a)return;var act=a.getAttribute('data-action');if(act==='choose-prep'){choosePrep(a.getAttribute('data-panel'));}else if(act==='open-more'){openMore(a.getAttribute('data-more'));}else if(act==='more-back'){switchHub('more');}else if(act==='more-record-tab'){morePage=a.getAttribute('data-record')==='memo'?'record-memo':'records';setSubTab('archive',a.getAttribute('data-record')==='memo'?'memo':'style');switchHub('archive');}else if(act==='open-ceremony-cue'){closeSheet();morePage='cue';setSubTab('schedule','dday');switchHub('schedule');}else if(act==='prep-vendors'){choosePrep('vendors');}else if(act==='toggle-calendar'){taskCalendarOn=!taskCalendarOn;renderTasks();}else if(act==='toggle-later-tasks'){showLaterTasks=!showLaterTasks;renderTasks();}else if(act==='toggle-unknown-budgets'){showUnknownBudgets=!showUnknownBudgets;renderBudgetAndVendors();}else if(act==='guest-filter'){guestFilter=a.getAttribute('data-side')||'ALL';renderScheduleAndGuests();}},true);
@@ -4633,8 +4634,7 @@
             setJuamDockTab(actionEl.getAttribute('data-sub'));
             break;
           case 'go-budget':
-            switchHub('budget');
-            setSubTab('budget', 'main');
+            switchHub('vendors');
             break;
           case 'go-guests':
             switchHub('schedule');
