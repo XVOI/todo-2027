@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798857808634,
+  "updatedAt": 1798858104900,
   "actor": "민승",
   "payload": {
     "refSlotsV1Added": true,
@@ -953,6 +953,30 @@
         "manager": "",
         "phone": "",
         "link": "https://www.instagram.com/snap.sigo"
+      },
+      {
+        "id": "v_id_main_noeudknot",
+        "type": "본식 스냅",
+        "name": "느노트 (noeudknot)",
+        "quote": 89,
+        "status": "비교중",
+        "pros": "더노트 분리 메인스냅 브랜드 | 새해 이벤트: 대표 앨범형 99만→89만 / 메인+아이폰 패키지 129만→119만 | 후지필름+폴라로이드 10장 현장 인화 35만 서브 옵션 | 정식 사업자·현금영수증·2025~2026 실후기 다수 | https://noeudknot.com",
+        "cons": "2027-07-31 아펠가모 잠실 가용 여부·VAT/출장비·초상권 비동의가 카톡 확인 필요 | 예약 시 완납 원칙·마이박스 만료 연장비 주의",
+        "manager": "",
+        "phone": "",
+        "link": "https://www.instagram.com/noeudknot"
+      },
+      {
+        "id": "v_id_iph_theknot",
+        "type": "아이폰 스냅",
+        "name": "더노트 (theknot___)",
+        "quote": 33,
+        "status": "비교중",
+        "pros": "since 2023.01·사기 대란 생존·실후기 다수 | 새해 이벤트: 라이트(대표, 행진까지) 29만→25만 / 베이직(대표, 원판까지) 37만→33만 / 메인+아이폰 패키지 119만 | 베이직: 원본·영상 무제한·하이라이트/릴스·땡큐·혼주카드·포스터·보정 30장 | 초상권 동의 -2만 별도 구조",
+        "cons": "예약 시 완납 원칙·마이박스 기간 만료 시 연장비(7일 5~7만) → 즉시 다운로드 필수 | 33만 비동의가/VAT/출장비·2027-07-31 아펠가모 잠실 가용 여부 카톡 확인 필요",
+        "manager": "",
+        "phone": "",
+        "link": "https://www.threads.com/@theknot___"
       }
     ],
     "events": [
