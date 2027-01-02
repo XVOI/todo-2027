@@ -1631,6 +1631,15 @@
     .vg-sort-btn { flex: 0 0 auto; border: 0; background: transparent; padding: 4px 2px; font-size: 12px; font-weight: 600; color: var(--text-tertiary); white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; }
     .vg-sort-btn svg { width: 13px; height: 13px; }
     .vg-sort-btn.active { color: var(--text-primary); font-weight: 750; }
+
+    /* Recent activity: Boyoung red, Minseung blue */
+    .activity-left .badge { font-weight: 700; }
+    .activity-left .badge-bride { color: #FF3B30; background: rgba(255,59,48,0.10); }
+    .activity-left .badge-groom { color: #0071E3; background: rgba(0,113,227,0.10); }
+    /* Vendor sort segmented control inside expanded accordion */
+    .vg-sort-bar { display: flex; background: #E5E8EB; border-radius: 10px; padding: 3px; gap: 2px; margin: 2px 0 8px; }
+    .vg-sort-opt { flex: 1; border: 0; background: transparent; border-radius: 8px; min-height: 30px; padding: 4px 2px; font-size: 12px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; cursor: pointer; }
+    .vg-sort-opt.active { background: #FFFFFF; color: var(--text-primary); font-weight: 750; box-shadow: 0 1px 4px rgba(25,31,40,0.08); }
     @media (max-width: 374px) {
       .app-shell { padding-left: 14px; padding-right: 14px; }
       .item-row { padding: 13px 14px; }
@@ -1860,7 +1869,7 @@
             <button type="button" class="btn-add" data-action="open-guest">+ 하객 추가</button>
           </div>
         </div>
-        <div id="guestFilter" class="pill-scroll" aria-label="하객 측 필터"></div>
+        <div id="guestFilter" class="pill-scroll" aria-label="하객 필터"></div>
         <div id="guestListContainer" class="item-list"></div>
       </div>
     </section>
@@ -2924,7 +2933,7 @@
             '<div class="item-body">' +
               '<div class="item-title">' + escapeHtml(g.name) + '</div>' +
               '<div class="item-meta">' +
-                '<span class="badge ' + ownerBadgeClass(g.side) + '">' + escapeHtml(g.side) + '측</span>' +
+                '<span class="badge ' + ownerBadgeClass(g.side) + '">' + escapeHtml(g.side) + '</span>' +
                 '<span class="badge badge-cat">' + escapeHtml(g.group) + '</span>' +
                 '<span class="badge ' + (g.rsvp === '참석확정' ? 'badge-ok' : 'badge-warn') + '">' + escapeHtml(g.rsvp) + '</span>' +
               '</div>' +
@@ -3278,7 +3287,8 @@
         if(!btn)return;
         e.preventDefault();e.stopPropagation();
         var key=btn.getAttribute('data-vendor-sort');
-        var next=vendorSortModes[(vendorSortModes.indexOf(vendorSortFor(key))+1)%vendorSortModes.length];
+        var directMode=btn.getAttribute('data-vendor-sort-mode');
+        var next=(directMode&&vendorSortModes.indexOf(directMode)>=0)?directMode:vendorSortModes[(vendorSortModes.indexOf(vendorSortFor(key))+1)%vendorSortModes.length];
         vendorGroupSort[key]=next;
         try{localStorage.setItem('todo2027-vendor-sort-groups',JSON.stringify(vendorGroupSort));}catch(err){}
         renderBudgetAndVendors();
@@ -3295,8 +3305,8 @@
         function section(key,label,list,renderer,extraClass){
           var content=list.length?list.map(renderer).join(''):'<div class="vendor-group-empty">등록된 항목이 없습니다'+(key==='formalwear'?' · 업체를 만들지 않고 빈 상태로 표시합니다':'')+'</div>';
           var sortMode=vendorSortFor(key);
-          var sortBtn=list.length>1?'<button type="button" class="vg-sort-btn'+(sortMode!=='default'?' active':'')+'" data-vendor-sort="'+key+'" aria-label="'+label+' 정렬 바꾸기, 현재 '+vendorSortLabels[sortMode]+'">'+vendorSortLabels[sortMode]+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4"/><path d="m8 15 4 4 4-4"/></svg></button>':'';
-          return '<details class="vendor-group '+(extraClass||'')+'" data-vendor-group="'+key+'"><summary><span class="vg-title">'+label+'</span>'+sortBtn+'<span class="vg-count">'+list.length+(key==='style-ref'?'개 참고':'개')+'</span><span class="vendor-toggle-icon">'+ICON.chevron+'</span></summary><div class="vendor-group-content">'+content+'</div></details>';
+          var sortBar=list.length>1?'<div class="vg-sort-bar" role="group" aria-label="'+label+' 정렬">'+vendorSortModes.map(function(m){return '<button type="button" class="vg-sort-opt'+(sortMode===m?' active':'')+'" data-vendor-sort="'+key+'" data-vendor-sort-mode="'+m+'" aria-pressed="'+(sortMode===m)+'">'+vendorSortLabels[m]+'</button>';}).join('')+'</div>':'';
+          return '<details class="vendor-group '+(extraClass||'')+'" data-vendor-group="'+key+'"><summary><span class="vg-title">'+label+'</span><span class="vendor-toggle-icon">'+ICON.chevron+'</span></summary><div class="vendor-group-content">'+sortBar+content+'</div></details>';
         }
         var snap=sortVendors(vendors.filter(function(v){return coreVendorGroup(v.type)==='wedding-snap';}),'wedding-snap');
         var iphone=sortVendors(vendors.filter(function(v){return coreVendorGroup(v.type)==='iphone-snap';}),'iphone-snap');
@@ -3310,7 +3320,7 @@
           section('wedding-snap','본식 스냅',snap,vendorRow,''),
           section('iphone-snap','아이폰 스냅',iphone,vendorRow,''),
           section('hanbok','혼주 한복',hanbok,vendorRow,''),
-          '<details class="vendor-group" data-vendor-group="style-ref"><summary><span class="vg-title">예복 · 부케 · 티아라 참고</span><span class="vg-count">'+referenceCount+'개 참고</span><span class="vendor-toggle-icon">'+ICON.chevron+'</span></summary><div class="vendor-group-content">'+(refs.length?refs.map(styleReferenceRow).join(''):'<div class="vendor-group-empty">스타일 참고가 없습니다</div>')+'</div></details>'
+          '<details class="vendor-group" data-vendor-group="style-ref"><summary><span class="vg-title">예복 · 부케 · 티아라 참고</span><span class="vendor-toggle-icon">'+ICON.chevron+'</span></summary><div class="vendor-group-content">'+(refs.length?refs.map(styleReferenceRow).join(''):'<div class="vendor-group-empty">스타일 참고가 없습니다</div>')+'</div></details>'
         ];
         if(formal.length) firstFour[3]=section('formalwear','예복 업체',formal,vendorRow,'');
         var tail='';
@@ -3331,9 +3341,9 @@
         if(prior&&prior.classList.contains('guest-side-summary'))prior.remove();
         var totals={'민승':0,'보영':0};
         state.guests.forEach(function(g){totals[g.side]=(totals[g.side]||0)+Number(g.count||0);});
-        cont.insertAdjacentHTML('beforebegin','<div class="guest-side-summary"><div class="guest-side-card"><small>민승 측</small><b>'+totals['민승']+'명</b></div><div class="guest-side-card"><small>보영 측</small><b>'+totals['보영']+'명</b></div></div>');
+        cont.insertAdjacentHTML('beforebegin','<div class="guest-side-summary"><div class="guest-side-card"><small>민승</small><b>'+totals['민승']+'명</b></div><div class="guest-side-card"><small>보영</small><b>'+totals['보영']+'명</b></div></div>');
         var filterEl=document.getElementById('guestFilter');
-        if(filterEl){filterEl.innerHTML=[['ALL','전체'],['민승','민승 측'],['보영','보영 측']].map(function(x){return '<button type="button" class="filter-pill '+(guestFilter===x[0]?'active':'')+'" data-action="guest-filter" data-side="'+x[0]+'">'+x[1]+'</button>';}).join('');}
+        if(filterEl){filterEl.innerHTML=[['ALL','전체'],['민승','민승'],['보영','보영']].map(function(x){return '<button type="button" class="filter-pill '+(guestFilter===x[0]?'active':'')+'" data-action="guest-filter" data-side="'+x[0]+'">'+x[1]+'</button>';}).join('');}
         Array.prototype.forEach.call(cont.querySelectorAll('.item-row'),function(row){var g=state.guests.find(function(x){return String(x.id)===row.getAttribute('data-id');});row.classList.toggle('hidden',!!g&&guestFilter!=='ALL'&&g.side!==guestFilter);});
       };
       var originalRenderArchive=renderArchive;
@@ -3766,7 +3776,7 @@
           '<div class="form-group"><label class="form-label">하객 성함 / 메모</label>' +
           '<input id="g_name" class="form-input" value="' + escapeHtml(g.name) + '" placeholder="홍길동 외 동반 1인" /></div>' +
           '<div class="form-row">' +
-            '<div class="form-group"><label class="form-label">민승측 / 보영측</label>' +
+            '<div class="form-group"><label class="form-label">민승 / 보영</label>' +
             '<select id="g_side" class="form-select"><option ' + (g.side === '민승' ? 'selected' : '') + '>민승</option><option ' + (g.side === '보영' ? 'selected' : '') + '>보영</option></select></div>' +
             '<div class="form-group"><label class="form-label">관계 그룹</label><select id="g_group" class="form-select">' + grpOpts + '</select></div>' +
           '</div>' +
