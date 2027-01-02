@@ -1440,9 +1440,9 @@
       --warn-ink: #F04452;
       --warn-soft: rgba(240, 68, 82, 0.10);
       --live-green: #00C471;
-      --groom-ink: #3182F6;
+      --groom-ink: #4E5968;
       --groom-bg: transparent;
-      --bride-ink: #F04452;
+      --bride-ink: #4E5968;
       --bride-bg: transparent;
       --both-ink: #4E5968;
       --both-bg: transparent;
@@ -1494,8 +1494,8 @@
     .item-row.urgent { box-shadow: inset 3px 0 0 var(--signal); }
     .check-hit { width: 28px; height: 28px; margin: 0; }
     .check-circle { width: 24px; height: 24px; border: 1.5px solid #D1D6DB; background: transparent; }
-    .check-circle.checked, .check-circle.checked-juam { background: var(--apple-blue); border-color: var(--apple-blue); color: #FFFFFF; }
-    .item-title { font-size: 17px; font-weight: 700; line-height: 1.4; margin-bottom: 0; }
+    .check-circle.checked, .check-circle.checked-juam { background: var(--text-primary); border-color: var(--text-primary); color: #FFFFFF; }
+    .item-title { font-size: 16px; font-weight: 650; line-height: 1.4; margin-bottom: 0; letter-spacing: -0.02em; }
     .item-title .task-choice {
       display: block; margin-top: 3px;
       font-size: 13px; font-weight: 560; line-height: 1.45;
@@ -1516,12 +1516,29 @@
     .item-meta .badge-high { color: var(--signal); font-weight: 750; }
     .item-meta .badge-warn { color: var(--signal); font-weight: 750; }
     .row-chevron { color: #B0B8C1; align-self: flex-start; margin-top: 2px; }
-    .section-chip { background: #FFFFFF; border: 0; color: var(--text-secondary); }
-    .section-chip.active { background: var(--text-primary); border-color: var(--text-primary); color: #FFFFFF; }
-    .section-chip.back { color: var(--text-primary); background: #FFFFFF; }
-    .task-search, .calendar-toggle { background: #FFFFFF; border: 0; border-radius: 16px; }
-    .calendar-toggle { color: var(--text-secondary); }
-    .calendar-toggle.active { background: var(--apple-blue-soft); color: var(--apple-blue); }
+    /* Segmented controls: grey track, white thumb, no black pills */
+    .segmented { background: #E5E8EB; border: 0; border-radius: 14px; padding: 4px; gap: 2px; box-shadow: none; }
+    .seg-btn { background: transparent; border: 0; border-radius: 10px; min-height: 38px; color: var(--text-secondary); font-size: 14px; font-weight: 600; box-shadow: none; }
+    .seg-btn.active { background: #FFFFFF; color: var(--text-primary); box-shadow: 0 1px 4px rgba(25,31,40,0.08); }
+    .section-chips { background: #E5E8EB; border-radius: 14px; padding: 4px; gap: 2px; overflow: visible; }
+    .section-chip { flex: 1; background: transparent; border: 0; border-radius: 10px; color: var(--text-secondary); padding: 9px 14px; font-size: 14px; font-weight: 600; box-shadow: none; }
+    .section-chip.active { background: #FFFFFF; border-color: transparent; color: var(--text-primary); box-shadow: 0 1px 4px rgba(25,31,40,0.08); }
+    .section-chip.back { flex: 0 0 auto; color: var(--text-primary); background: #FFFFFF; }
+    .filter-pill, .pay-chip { background: #FFFFFF; border: 0; border-radius: 12px; color: var(--text-secondary); font-weight: 600; box-shadow: none; }
+    .filter-pill.active, .filter-pill.active-juam, .pay-chip.paid { background: var(--apple-blue-soft); color: var(--apple-blue); font-weight: 700; }
+    .btn-add, .btn-sub-add { background: var(--apple-blue-soft); border: 0; border-radius: 12px; color: var(--apple-blue); font-weight: 700; box-shadow: none; }
+    .task-tools { gap: 8px; margin: 12px 0; }
+    .task-search { background: #FFFFFF; border: 0; border-radius: 16px; height: 48px; padding: 0 14px; }
+    .task-cat-select {
+      appearance: none; -webkit-appearance: none;
+      height: 48px; max-width: 132px; padding: 0 34px 0 14px;
+      background-color: #FFFFFF; border: 0; border-radius: 16px;
+      font: inherit; font-size: 14px; font-weight: 600; color: var(--text-primary);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238B95A1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center;
+    }
+    .calendar-toggle { background: #FFFFFF; border: 0; border-radius: 16px; width: 48px; height: 48px; color: var(--text-secondary); }
+    .calendar-toggle.active { background: #E5E8EB; color: var(--text-primary); }
 
     /* Bottom dock: white bar, only the selected tab is dark */
     .bottom-dock {
@@ -1541,13 +1558,18 @@
     .more-entry b { font-size: 16px; font-weight: 700; }
     .more-entry small { display: block; margin-top: 3px; font-size: 13px; font-weight: 500; color: var(--text-tertiary); }
     .more-icon { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 14px; color: var(--text-secondary); background: #F2F4F6; }
-    .more-icon svg { width: 22px; height: 22px; }
-    .more-entry:nth-child(1) .more-icon { background: var(--apple-blue-soft); color: var(--apple-blue); }
-    .more-entry:nth-child(3) .more-icon { background: var(--signal-soft); color: var(--signal); }
+    .more-icon svg { width: 22px; height: 22px; stroke-width: 1.5; }
     .more-entry[data-more="settings"] { border-top: 1px solid #F2F4F6; }
     .more-entry[data-more="settings"] b { font-size: 16px; font-weight: 600; color: var(--text-secondary); }
     .more-entry[data-more="settings"] .more-icon { width: 44px; height: 44px; flex: 0 0 44px; margin: 0; background: #F2F4F6; color: var(--text-tertiary); }
-    .more-date { display: none; }
+    .more-date {
+      margin-top: 36px; text-align: right;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(56px, 16vw, 80px); font-weight: 800; line-height: 1;
+      letter-spacing: -0.045em; color: rgba(25,31,40,0.08);
+      font-variant-numeric: tabular-nums; user-select: none;
+    }
+    .more-date span { color: var(--signal); opacity: 0.5; }
     @media (max-width: 374px) {
       .app-shell { padding-left: 16px; padding-right: 16px; }
       .item-row { padding: 18px; }
@@ -1682,13 +1704,12 @@
         <button type="button" class="seg-btn" data-action="task-role" data-role="공동">공동</button>
       </div>
 
-      <div id="taskCatPills" class="pill-scroll"></div>
-      <div class="task-tools"><label class="task-search"><span class="ui-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg></span><input id="taskSearch" type="search" placeholder="할 일 검색" autocomplete="off" /></label><button type="button" class="calendar-toggle" data-action="toggle-calendar" aria-label="일정 달력 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg></button></div>
+      <div class="task-tools"><label class="task-search"><span class="ui-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg></span><input id="taskSearch" type="search" placeholder="할 일 검색" autocomplete="off" /></label><select id="taskCatSelect" class="task-cat-select" aria-label="카테고리 필터"></select><button type="button" class="calendar-toggle" data-action="toggle-calendar" aria-label="일정 달력 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg></button></div>
       <div id="taskCalendarView" class="surface hidden"></div>
 
       <div class="task-control-row" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding:0 4px; gap:8px;">
         <label style="font-size:13px; color:var(--text-secondary); display:flex; align-items:center; gap:6px;">
-          <input type="checkbox" id="hideDoneToggle" style="width:17px; height:17px; accent-color:#0071E3;" />
+          <input type="checkbox" id="hideDoneToggle" style="width:17px; height:17px; accent-color:#191F28;" />
           미완료만 보기
         </label>
         <div style="display:flex; align-items:center; gap:8px;">
@@ -2612,10 +2633,13 @@
       }
 
       function renderTasks() {
-        document.getElementById('taskCatPills').innerHTML = WEDDING_CATEGORIES.map(function (c) {
-          var activeCls = taskCatFilter === c ? ' active' : '';
-          return '<button type="button" class="filter-pill' + activeCls + '" data-action="task-cat" data-cat="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
-        }).join('');
+        var catSelect = document.getElementById('taskCatSelect');
+        if (catSelect) {
+          catSelect.innerHTML = WEDDING_CATEGORIES.map(function (c) {
+            return '<option value="' + escapeHtml(c) + '"' + (taskCatFilter === c ? ' selected' : '') + '>' + escapeHtml(c === '전체' ? '전체 카테고리' : c) + '</option>';
+          }).join('');
+          catSelect.value = taskCatFilter;
+        }
 
         var sortBtn = document.getElementById('taskSortBtn');
         if (sortBtn) {
@@ -3256,6 +3280,7 @@
       document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('[data-action]'):null;if(!a)return;var act=a.getAttribute('data-action');if(act==='choose-prep'){choosePrep(a.getAttribute('data-panel'));}else if(act==='open-more'){openMore(a.getAttribute('data-more'));}else if(act==='more-back'){switchHub('more');}else if(act==='more-record-tab'){morePage=a.getAttribute('data-record')==='memo'?'record-memo':'records';setSubTab('archive',a.getAttribute('data-record')==='memo'?'memo':'style');switchHub('archive');}else if(act==='open-ceremony-cue'){closeSheet();morePage='cue';setSubTab('schedule','dday');switchHub('schedule');}else if(act==='prep-vendors'){choosePrep('vendors');}else if(act==='toggle-calendar'){taskCalendarOn=!taskCalendarOn;renderTasks();}else if(act==='toggle-later-tasks'){showLaterTasks=!showLaterTasks;renderTasks();}else if(act==='toggle-unknown-budgets'){showUnknownBudgets=!showUnknownBudgets;renderBudgetAndVendors();}else if(act==='guest-filter'){guestFilter=a.getAttribute('data-side')||'ALL';renderScheduleAndGuests();}},true);
       document.addEventListener('toggle',function(e){if(!e.target||!e.target.classList)return;if(e.target.classList.contains('task-collapse'))showSlotTasks=e.target.open;if(e.target.classList.contains('vendor-group')&&e.target.open)Array.prototype.forEach.call(document.querySelectorAll('.vendor-group[open]'),function(d){if(d!==e.target)d.open=false;});},true);
       document.addEventListener('input',function(e){if(e.target&&e.target.id==='taskSearch'){taskSearchTerm=e.target.value;renderTasks();var inp=document.getElementById('taskSearch');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}}});
+      document.addEventListener('change',function(e){if(e.target&&e.target.id==='taskCatSelect'){taskCatFilter=e.target.value;renderTasks();}});
       function updateEnvelopeExtras(obj){remoteEnvelopeExtra={};if(obj&&typeof obj==='object')Object.keys(obj).forEach(function(k){if(k!=='updatedAt'&&k!=='actor'&&k!=='payload')remoteEnvelopeExtra[k]=obj[k];});}
       var remoteEnvelopeExtra={};
       var originalParseEnvelope=parseEnvelope;
